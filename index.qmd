@@ -332,144 +332,248 @@ init_defm(mymodel, FALSE) |>
 ```{r}
 #| label: example-fit
 #| echo: false
-#| output: asis
-# Fitting and summarizing the model
-library(texreg)
 mymodel |>
   defm_mle() |>
-  summary_table(as_texreg = TRUE) |>
-  htmlreg(single.row = TRUE) 
+  summary_table()
 ```
 
 :::
 :::
 
 
-# Health conditions in Military Servicemembers {background-color="#890000"}
+# Substance use among adolescents {background-color="#890000"}
 
-::: {.callout-caution title="<text style='color: black'>Caution</text>"}
-The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. **No conclusions should be drawn from these analyses**.
-::: 
+```{r}
+#| label: sns-setup
+#| include: false
+library(defm)
+data(valentesnsList)
+
+Y <- valentesnsList$Y
+
+# Labels used in the tables
+labs <- c(
+  alcohol        = "Alcohol",
+  tobacco        = "Tobacco",
+  mj             = "Marijuana",
+  exposure_drink = "Exposure (alcohol)",
+  exposure_smoke = "Exposure (tobacco)",
+  exposure_mj    = "Exposure (marijuana)"
+)
+```
 
 ## Data {style="font-size: 80%;"}
 
 ::: {.columns}
-::: {.column width="60%"}
-- A subset of the study (553 participants), which includes reports on a large number of health conditions from a large sample US servicemembers.
+::: {.column width="55%"}
+- Data from the SNS study [@Valente2013]: `r length(unique(valentesnsList$id))` adolescents followed for up to four waves (`r nrow(Y)` person-waves).
 
-- For this example, we selected five health conditions: dizziness, headache, sleep problems, anxiety, and depression:
+- Three outcomes: ever used **alcohol**, **tobacco**, and **marijuana**.
 
-- This is an ideal scenario, as it is unlikely servicemembers know each other (independence between individuals).
+- Covariates: sex, grades, Hispanic ethnicity, and **peer exposure** (proportion of friends who have used each substance).
+
+- Peer exposure is the only piece of network information we use; individuals are treated as independent.
 :::
 
-::: {.column width="40%"}
-| Reported condition |   0|    1|
-|:--------------|---:|----:|
-|Dizziness  |  77| 1138|
-|Headache   | 235|  980|
-|Sleep problems |  69| 1146|
-|Anxiety    | 312|  903|
-|Depression | 115| 1100|
+::: {.column width="45%"}
+```{r}
+#| label: sns-prevalence
+#| echo: false
+prev <- data.frame(
+  Outcome = labs[colnames(Y)],
+  Users   = colSums(Y),
+  Percent = sprintf("%.1f%%", colMeans(Y) * 100)
+)
+knitr::kable(prev, row.names = FALSE, align = "lrr")
+```
 :::
 :::
 
+## Outcomes are not independent {style="font-size: 80%;"}
 
-::: {.callout-caution title="<text style='color: black'>Caution</text>" style="font-size: 60%;"}
-The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. **No conclusions should be drawn from these analyses**.
+::: {.columns}
+::: {.column width="50%"}
+::: {style="font-size: 75%;"}
+```{r}
+#| label: sns-patterns
+#| echo: false
+# Observed joint patterns vs what we would expect if the three
+# outcomes were independent of each other
+p   <- colMeans(Y)
+pat <- as.matrix(expand.grid(0:1, 0:1, 0:1))
+pat <- pat[order(rowSums(pat)), ]
+
+key <- apply(Y, 1, paste, collapse = "")
+obs <- vapply(
+  seq_len(nrow(pat)),
+  \(i) sum(key == paste(pat[i, ], collapse = "")),
+  numeric(1)
+)
+expected <- nrow(Y) * apply(pat, 1, \(r) prod(ifelse(r == 1, p, 1 - p)))
+
+used <- apply(pat, 1, \(r) {
+  if (!any(r == 1)) return("None")
+  paste(labs[colnames(Y)][r == 1], collapse = " + ")
+})
+
+knitr::kable(
+  data.frame(
+    Used     = used,
+    Observed = obs,
+    Expected = round(expected),
+    Ratio    = sprintf("%.2f", obs / expected)
+  ),
+  align = "lrrr"
+)
+```
+:::
 :::
 
-## Model fitting
+::: {.column width="50%" .incremental}
+- *Expected* is the count we would see if the three outcomes were independent (same prevalence).
+- Using only one substance is *less* common than expected, while using none or all three is *more* common.
+- Using all three substances is about nine times more common than independence predicts.
+- A joint model captures this through **co-occurrence motifs**, *e.g.*, $\{\text{Alcohol}, \text{Tobacco}\}$.
+:::
+:::
+
+## Model fitting {style="font-size: 80%;"}
 
 A combination of functions and special syntax
 
 ::: {.columns}
 
 ::: {.column width="50%" .fragment}
+::: {style="font-size: 85%;"}
 
 *Cross-sectional model*
 
-```r
+```{r}
+#| label: sns-model-cs
+#| echo: true
+#| output: false
+model_cs <- with(
+  valentesnsList,
+  new_defm(id = id, Y = Y, X = X, order = 0)
+)
+
 # Logit intercepts
-td_logit_intercept(model)
-td_logit_intercept(model, covar = "hispanic")
-td_logit_intercept(model, y_indices = 0, covar = "site_cpen")
+td_logit_intercept(model_cs)
+td_logit_intercept(model_cs, covar = "Female")
+td_logit_intercept(model_cs, covar = "Grades")
+td_logit_intercept(model_cs, covar = "Hispanic")
 
 # Co-occurrence motifs
-model +
-  "{y0, y1}" +
-  "{y0, y2}" +
-  "{y0, y4}" +
-  "{y2, y3}" +
-  "{y3, y4}"
+model_cs <- model_cs +
+  "{y0, y1}" + "{y0, y2}" + "{y1, y2}" +
+  "{y0, y1, y2}"
+
+init_defm(model_cs)
+fit_cs <- defm_mle(model_cs)
 ```
 :::
+:::
 ::: {.column width="50%" .fragment}
+::: {style="font-size: 85%;"}
 
 *Panel model*
 
-```r
+```{r}
+#| label: sns-model-panel
+#| echo: true
+#| output: false
+model_p <- with(
+  valentesnsList,
+  new_defm(id = id, Y = Y, X = X, order = 1)
+)
+
 # Logit intercepts
-td_logit_intercept(model)
-td_logit_intercept(model, y_indices = 4, covar = "age_yrs")
-td_logit_intercept(model, y_indices = 1, covar = "hispanic")
+td_logit_intercept(model_p)
+td_logit_intercept(model_p, y_indices = 0, covar = "exposure_drink")
+td_logit_intercept(model_p, y_indices = 1, covar = "exposure_smoke")
+td_logit_intercept(model_p, y_indices = 2, covar = "exposure_mj")
 
 # Co-occurrence motifs
-model +
-  "{y0, y1}" +
-  "{y1, y2}" +
-  "{y1, y3}" +
-  "{y2, y4}" +
-  "{y3, y4}"
+model_p <- model_p + "{y0, y1}" + "{y0, y2}" + "{y1, y2}"
 
 # Transition motifs
-model +
-  "{y0, 0y3} > {y0, y3}" +
-  "{y1, 0y3} > {y1, y3}" +
-  "{0y3, y4} > {y3, y4}" 
+model_p <- model_p +
+  "{y0, 0y1} > {y0, y1}" +
+  "{y0, 0y2} > {y0, y2}" +
+  "{y1, 0y2} > {y1, y2}"
+
+init_defm(model_p)
+fit_p <- defm_mle(model_p)
+```
+:::
+:::
+:::
+
+## Reading the motifs
+
+::: {.incremental style="font-size: 90%;"}
+- Outcomes are indexed from 0: `y0` = alcohol, `y1` = tobacco, `y2` = marijuana.
+
+- **Co-occurrence** `{y0, y1}`: counts the times alcohol and tobacco are both equal to 1 in the same wave. A positive coefficient means they co-occur more than the logit terms alone would predict.
+
+- **Higher-order co-occurrence** `{y0, y1, y2}`: all three at once, on top of the pairwise terms.
+
+- **Transition** `{y0, 0y1} > {y0, y1}`: alcohol but no tobacco at $t-1$ (the `0` prefix means "equal to zero"), then both at $t$. A positive coefficient means alcohol users are more likely to *start* using tobacco.
+
+- As in logistic regression, coefficients are log-odds: conditional on the rest of the outcomes and the covariates.
+:::
+
+## Results: Cross-sectional model
+
+::: {.columns}
+
+::: {.column width="60%"}
+::: {style="font-size: 55%;"}
+```{r}
+#| label: sns-results-cs
+#| echo: false
+summary_table(fit_cs, labels = labs, se = "side", digits = 2)
 ```
 :::
 :::
 
-## Preliminary results[^caution]
-
-[^caution]: <text style="font-size: 60%"> The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. **No conclusions should be drawn from these analyses**.</text>
-
-
-::: {style="font-size: 80%;"}
-
-```
-                                                     Cross sectional     Panel             
--------------------------------------------------------------------------------------------
-Logit terms                                                                                
-    depression x age_yrs                                0.45 (0.14) **      0.44 (0.20) *  
-    headache x hispanic                                 0.58 (0.23) *       0.74 (0.33) *  
-Co-ocurrence                                                                               
-    {dizziness⁺, headache⁺}                             2.47 (0.29) ***     2.76 (0.42) ***
-    {headache⁺, sleep_prob⁺}                            1.11 (0.27) ***     1.22 (0.36) ***
-    {headache⁺, anxiety⁺}                               0.79 (0.16) ***     1.12 (0.22) ***
-    {sleep_prob⁺, depression⁺}                          2.08 (0.29) ***     1.99 (0.39) ***
-    {anxiety⁺, depression⁺}                             2.36 (0.25) ***     2.67 (0.34) ***
-Transition (rare in this dataset)           
-    {dizziness⁺, anxiety⁻}⇨{dizziness⁺, anxiety⁺}                          -3.26 (0.40) ***
-    {headache⁺, anxiety⁻}⇨{headache⁺, anxiety⁺}                            -0.03 (0.45)    
-    {anxiety⁻, depression⁺}⇨{anxiety⁺, depression⁺}                        -2.01 (0.39) ***
--------------------------------------------------------------------------------------------
-AIC                                                  3655.00             1643.41           
-BIC                                                  3714.86             1708.93           
-N                                                    1084                 583              
-===========================================================================================
-*** p < 0.001; ** p < 0.01; * p < 0.05
-```
+::: {.column width="40%"}
+::: {.incremental style="font-size: 75%;"}
+- Females are more likely to use alcohol and less likely to use tobacco.
+- Higher grades are associated with less alcohol and marijuana use.
+- Hispanic adolescents are more likely to use alcohol and marijuana.
+- All three pairs co-occur strongly.
+- The negative three-way term: using all three is less common than the pairwise terms alone would imply.
+:::
 :::
 
-::: {.incremental style="font-size: 80%;"}
-- "Enrollment age" and "hispanic" predict depression and headache, respectively.
-- There is evicende of co-occurrence between some outcomes.
-- Anxiety following dizziness is less likely.
-- No evidence of headache leading to anxiety.
-- Anxiety following previous depression is less likely.
 :::
 
+## Results: Panel model
+
+::: {.columns}
+
+::: {.column width="65%"}
+::: {style="font-size: 55%;"}
+```{r}
+#| label: sns-results-panel
+#| echo: false
+summary_table(fit_p, labels = labs, se = "side", digits = 2)
+```
+:::
+:::
+
+::: {.column width="35%"}
+::: {.incremental style="font-size: 75%;"}
+- Peer exposure is positively associated with each substance.
+- Co-occurrence remains after accounting for the previous wave.
+- Alcohol users (without tobacco) are more likely to start using tobacco.
+- Tobacco users (without marijuana) are much more likely to start using marijuana.
+- No evidence of alcohol use leading to marijuana once the other terms are in the model.
+:::
+:::
+
+:::
 
 ## Discussion
 
@@ -477,9 +581,9 @@ N                                                    1084                 583
 *Today*
 
 - We use **bipartite ERGMs** to model multiple health outcomes jointly.
-- We **assume idependence between individuals** (so no suitable for data known to be correlated, like health behaviors!) (multilevel/pooled model).
+- We **assume independence between individuals** (multilevel/pooled model); in the SNS example, peer influence enters only through the exposure covariates.
 - The model is available in the `defm` R package <https://github.com/UofUEpiBio/defm>{target="_blank"}. 
-- We demonstrated the model using data from the SNS study [@Valente2013] and a (jittered) dataset of US servicemembers' health conditions.
+- We demonstrated the model using data from the SNS study [@Valente2013]: cross-sectional and panel models of alcohol, tobacco, and marijuana use.
 :::
 
 ::: {.fragment .incremental  style="font-size: 90%;"}

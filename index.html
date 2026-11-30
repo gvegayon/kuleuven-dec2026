@@ -1389,278 +1389,730 @@ Model Y variables (3):
 <li class="fragment">In this example, we are using longitudinal data, so we can use the transition motifs.</li>
 </ul>
 </div><div class="column" style="font-size: 70%;">
-<table class="texreg" style="margin: 10px auto;border-collapse: collapse;border-spacing: 0px;caption-side: bottom;color: #000000;border-top: 2px solid #000000;">
-<caption>
-Statistical models
-</caption>
-<thead>
-<tr>
-<th style="padding-left: 5px;padding-right: 5px;">
- 
-</th>
-<th style="padding-left: 5px;padding-right: 5px;">
-Model 1
+<div class="cell">
+<div class="cell-output-display">
+<table class="defm-summary-table" style="margin: 10px auto; border-collapse: collapse; border-spacing: 0px; border-top: 2px solid #000000; border-bottom: 2px solid #000000;">
+<tbody><tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Outcome-specific (logit) terms
 </th>
 </tr>
-</thead>
-<tbody>
-<tr style="border-top: 1px solid #000000;">
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept alcohol x exposure_drink
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+alcohol
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+tobacco
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+mj
+</th>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+(Intercept)
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-0.98 (0.17)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
+-0.614***
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-2.503***
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-2.128***
 </td>
 </tr>
 <tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept tobacco x exposure_smoke
+<td style="padding: 2px 8px; text-align: left;">
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-1.78 (0.31)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
+(0.084)
 </td>
-</tr>
-<tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept mj x exposure_mj
+<td style="padding: 2px 8px; text-align: center;">
+(0.123)
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-1.89 (0.27)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
+(0.108)
 </td>
 </tr>
 <tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept alcohol
+<td style="padding: 2px 8px; text-align: left;">
+exposure_drink
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
--0.61 (0.08)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
+0.976***
 </td>
-</tr>
-<tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept tobacco
+<td style="padding: 2px 8px; text-align: center;">
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
--2.50 (0.12)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
 </td>
 </tr>
 <tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Logit intercept mj
+<td style="padding: 2px 8px; text-align: left;">
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
--2.13 (0.11)<sup>***</sup>
+<td style="padding: 2px 8px; text-align: center;">
+(0.174)
 </td>
-</tr>
-<tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-Motif {tobacco+, mj-}&gt;{tobacco+, mj+}
+<td style="padding: 2px 8px; text-align: center;">
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-3.74 (0.35)<sup>***</sup>
-</td>
-</tr>
-<tr style="border-top: 1px solid #000000;">
-<td style="padding-left: 5px;padding-right: 5px;">
-AIC
-</td>
-<td style="padding-left: 5px;padding-right: 5px;">
-3258.19
+<td style="padding: 2px 8px; text-align: center;">
 </td>
 </tr>
 <tr>
-<td style="padding-left: 5px;padding-right: 5px;">
-BIC
+<td style="padding: 2px 8px; text-align: left;">
+exposure_smoke
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-3293.59
+<td style="padding: 2px 8px; text-align: center;">
 </td>
-</tr>
-<tr style="border-bottom: 2px solid #000000;">
-<td style="padding-left: 5px;padding-right: 5px;">
-N
+<td style="padding: 2px 8px; text-align: center;">
+1.781***
 </td>
-<td style="padding-left: 5px;padding-right: 5px;">
-1161
+<td style="padding: 2px 8px; text-align: center;">
 </td>
 </tr>
-</tbody>
-<tfoot>
 <tr>
-<td style="font-size: 0.8em;" colspan="2">
-<sup>***</sup>p &lt; 0.001; <sup>**</sup>p &lt; 0.01; <sup>*</sup>p &lt; 0.05
+<td style="padding: 2px 8px; text-align: left;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+(0.315)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
 </td>
 </tr>
-</tfoot>
-</table>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+exposure_mj
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.886***
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+(0.274)
+</td>
+</tr>
+<tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Joint and transition (Markov) terms
+</th>
+</tr>
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Main
+</th>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{tobacco, 0mj} &gt; {tobacco, mj}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+3.737***
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+(0.347)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 4px 8px; border-top: 1px solid #000000; font-size: 0.8em;">
+N = 1161; AIC = 3258.192; BIC = 3293.592; Log-likelihood = -1622.096<br>*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
 </div></div>
 </section></section>
 <section>
-<section id="health-conditions-in-military-servicemembers" class="title-slide slide level1 center" data-background-color="#890000">
-<h1>Health conditions in Military Servicemembers</h1>
-<div title="&lt;text style=&#39;color: black&#39;&gt;Caution&lt;/text&gt;">
-<div class="callout callout-caution callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong><text style="color: black">Caution</text></strong></p>
-</div>
-<div class="callout-content">
-<p>The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. <strong>No conclusions should be drawn from these analyses</strong>.</p>
-</div>
-</div>
-</div>
-</div>
+<section id="substance-use-among-adolescents" class="title-slide slide level1 center" data-background-color="#890000">
+<h1>Substance use among adolescents</h1>
+
 </section>
 <section id="data" class="slide level2" style="font-size: 80%;">
 <h2>Data</h2>
 <div class="columns">
-<div class="column" style="width:60%;">
+<div class="column" style="width:55%;">
 <ul>
-<li><p>A subset of the study (553 participants), which includes reports on a large number of health conditions from a large sample US servicemembers.</p></li>
-<li><p>For this example, we selected five health conditions: dizziness, headache, sleep problems, anxiety, and depression:</p></li>
-<li><p>This is an ideal scenario, as it is unlikely servicemembers know each other (independence between individuals).</p></li>
+<li><p>Data from the SNS study <span class="citation" data-cites="Valente2013">(<a href="#/references" role="doc-biblioref" onclick>Valente et al. 2013</a>)</span>: 569 adolescents followed for up to four waves (1730 person-waves).</p></li>
+<li><p>Three outcomes: ever used <strong>alcohol</strong>, <strong>tobacco</strong>, and <strong>marijuana</strong>.</p></li>
+<li><p>Covariates: sex, grades, Hispanic ethnicity, and <strong>peer exposure</strong> (proportion of friends who have used each substance).</p></li>
+<li><p>Peer exposure is the only piece of network information we use; individuals are treated as independent.</p></li>
 </ul>
-</div><div class="column" style="width:40%;">
+</div><div class="column" style="width:45%;">
+<div class="cell">
+<div class="cell-output-display">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Reported condition</th>
-<th style="text-align: right;">0</th>
-<th style="text-align: right;">1</th>
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: right;">Users</th>
+<th style="text-align: right;">Percent</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Dizziness</td>
-<td style="text-align: right;">77</td>
-<td style="text-align: right;">1138</td>
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: right;">654</td>
+<td style="text-align: right;">37.8%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Headache</td>
-<td style="text-align: right;">235</td>
-<td style="text-align: right;">980</td>
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">9.4%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Sleep problems</td>
-<td style="text-align: right;">69</td>
-<td style="text-align: right;">1146</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Anxiety</td>
-<td style="text-align: right;">312</td>
-<td style="text-align: right;">903</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Depression</td>
-<td style="text-align: right;">115</td>
-<td style="text-align: right;">1100</td>
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">13.6%</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
 </div></div>
-<div title="&lt;text style=&#39;color: black&#39;&gt;Caution&lt;/text&gt;" style="font-size: 60%;">
-<div class="callout callout-caution callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong><text style="color: black">Caution</text></strong></p>
-</div>
-<div class="callout-content">
-<p>The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. <strong>No conclusions should be drawn from these analyses</strong>.</p>
-</div>
-</div>
-</div>
-</div>
 </section>
-<section id="model-fitting" class="slide level2">
+<section id="outcomes-are-not-independent" class="slide level2" style="font-size: 80%;">
+<h2>Outcomes are not independent</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="font-size: 75%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Used</th>
+<th style="text-align: right;">Observed</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: right;">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: right;">1023</td>
+<td style="text-align: right;">842</td>
+<td style="text-align: right;">1.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: right;">393</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">1.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tobacco + Marijuana</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment"><em>Expected</em> is the count we would see if the three outcomes were independent (same prevalence).</li>
+<li class="fragment">Using only one substance is <em>less</em> common than expected, while using none or all three is <em>more</em> common.</li>
+<li class="fragment">Using all three substances is about nine times more common than independence predicts.</li>
+<li class="fragment">A joint model captures this through <strong>co-occurrence motifs</strong>, <em>e.g.</em>, <span class="math inline">\(\{\text{Alcohol}, \text{Tobacco}\}\)</span>.</li>
+</ul>
+</div></div>
+</section>
+<section id="model-fitting" class="slide level2" style="font-size: 80%;">
 <h2>Model fitting</h2>
 <p>A combination of functions and special syntax</p>
 <div class="columns">
 <div class="column fragment" style="width:50%;">
+<div style="font-size: 85%;">
 <p><em>Cross-sectional model</em></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-label="1"></a><span class="co"># Logit intercepts</span></span>
-<span id="cb3-2"><a href aria-label="2"></a><span class="fu">td_logit_intercept</span>(model)</span>
-<span id="cb3-3"><a href aria-label="3"></a><span class="fu">td_logit_intercept</span>(model, <span class="at">covar =</span> <span class="st">&quot;hispanic&quot;</span>)</span>
-<span id="cb3-4"><a href aria-label="4"></a><span class="fu">td_logit_intercept</span>(model, <span class="at">y_indices =</span> <span class="dv">0</span>, <span class="at">covar =</span> <span class="st">&quot;site_cpen&quot;</span>)</span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-label="1"></a>model_cs <span class="ot">&lt;-</span> <span class="fu">with</span>(</span>
+<span id="cb3-2"><a href aria-label="2"></a>  valentesnsList,</span>
+<span id="cb3-3"><a href aria-label="3"></a>  <span class="fu">new_defm</span>(<span class="at">id =</span> id, <span class="at">Y =</span> Y, <span class="at">X =</span> X, <span class="at">order =</span> <span class="dv">0</span>)</span>
+<span id="cb3-4"><a href aria-label="4"></a>)</span>
 <span id="cb3-5"><a href aria-label="5"></a></span>
-<span id="cb3-6"><a href aria-label="6"></a><span class="co"># Co-occurrence motifs</span></span>
-<span id="cb3-7"><a href aria-label="7"></a>model <span class="sc">+</span></span>
-<span id="cb3-8"><a href aria-label="8"></a>  <span class="st">&quot;{y0, y1}&quot;</span> <span class="sc">+</span></span>
-<span id="cb3-9"><a href aria-label="9"></a>  <span class="st">&quot;{y0, y2}&quot;</span> <span class="sc">+</span></span>
-<span id="cb3-10"><a href aria-label="10"></a>  <span class="st">&quot;{y0, y4}&quot;</span> <span class="sc">+</span></span>
-<span id="cb3-11"><a href aria-label="11"></a>  <span class="st">&quot;{y2, y3}&quot;</span> <span class="sc">+</span></span>
-<span id="cb3-12"><a href aria-label="12"></a>  <span class="st">&quot;{y3, y4}&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-6"><a href aria-label="6"></a><span class="co"># Logit intercepts</span></span>
+<span id="cb3-7"><a href aria-label="7"></a><span class="fu">td_logit_intercept</span>(model_cs)</span>
+<span id="cb3-8"><a href aria-label="8"></a><span class="fu">td_logit_intercept</span>(model_cs, <span class="at">covar =</span> <span class="st">&quot;Female&quot;</span>)</span>
+<span id="cb3-9"><a href aria-label="9"></a><span class="fu">td_logit_intercept</span>(model_cs, <span class="at">covar =</span> <span class="st">&quot;Grades&quot;</span>)</span>
+<span id="cb3-10"><a href aria-label="10"></a><span class="fu">td_logit_intercept</span>(model_cs, <span class="at">covar =</span> <span class="st">&quot;Hispanic&quot;</span>)</span>
+<span id="cb3-11"><a href aria-label="11"></a></span>
+<span id="cb3-12"><a href aria-label="12"></a><span class="co"># Co-occurrence motifs</span></span>
+<span id="cb3-13"><a href aria-label="13"></a>model_cs <span class="ot">&lt;-</span> model_cs <span class="sc">+</span></span>
+<span id="cb3-14"><a href aria-label="14"></a>  <span class="st">&quot;{y0, y1}&quot;</span> <span class="sc">+</span> <span class="st">&quot;{y0, y2}&quot;</span> <span class="sc">+</span> <span class="st">&quot;{y1, y2}&quot;</span> <span class="sc">+</span></span>
+<span id="cb3-15"><a href aria-label="15"></a>  <span class="st">&quot;{y0, y1, y2}&quot;</span></span>
+<span id="cb3-16"><a href aria-label="16"></a></span>
+<span id="cb3-17"><a href aria-label="17"></a><span class="fu">init_defm</span>(model_cs)</span>
+<span id="cb3-18"><a href aria-label="18"></a>fit_cs <span class="ot">&lt;-</span> <span class="fu">defm_mle</span>(model_cs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
 </div><div class="column fragment" style="width:50%;">
+<div style="font-size: 85%;">
 <p><em>Panel model</em></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-label="1"></a><span class="co"># Logit intercepts</span></span>
-<span id="cb4-2"><a href aria-label="2"></a><span class="fu">td_logit_intercept</span>(model)</span>
-<span id="cb4-3"><a href aria-label="3"></a><span class="fu">td_logit_intercept</span>(model, <span class="at">y_indices =</span> <span class="dv">4</span>, <span class="at">covar =</span> <span class="st">&quot;age_yrs&quot;</span>)</span>
-<span id="cb4-4"><a href aria-label="4"></a><span class="fu">td_logit_intercept</span>(model, <span class="at">y_indices =</span> <span class="dv">1</span>, <span class="at">covar =</span> <span class="st">&quot;hispanic&quot;</span>)</span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-label="1"></a>model_p <span class="ot">&lt;-</span> <span class="fu">with</span>(</span>
+<span id="cb4-2"><a href aria-label="2"></a>  valentesnsList,</span>
+<span id="cb4-3"><a href aria-label="3"></a>  <span class="fu">new_defm</span>(<span class="at">id =</span> id, <span class="at">Y =</span> Y, <span class="at">X =</span> X, <span class="at">order =</span> <span class="dv">1</span>)</span>
+<span id="cb4-4"><a href aria-label="4"></a>)</span>
 <span id="cb4-5"><a href aria-label="5"></a></span>
-<span id="cb4-6"><a href aria-label="6"></a><span class="co"># Co-occurrence motifs</span></span>
-<span id="cb4-7"><a href aria-label="7"></a>model <span class="sc">+</span></span>
-<span id="cb4-8"><a href aria-label="8"></a>  <span class="st">&quot;{y0, y1}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-9"><a href aria-label="9"></a>  <span class="st">&quot;{y1, y2}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-10"><a href aria-label="10"></a>  <span class="st">&quot;{y1, y3}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-11"><a href aria-label="11"></a>  <span class="st">&quot;{y2, y4}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-12"><a href aria-label="12"></a>  <span class="st">&quot;{y3, y4}&quot;</span></span>
-<span id="cb4-13"><a href aria-label="13"></a></span>
-<span id="cb4-14"><a href aria-label="14"></a><span class="co"># Transition motifs</span></span>
-<span id="cb4-15"><a href aria-label="15"></a>model <span class="sc">+</span></span>
-<span id="cb4-16"><a href aria-label="16"></a>  <span class="st">&quot;{y0, 0y3} &gt; {y0, y3}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-17"><a href aria-label="17"></a>  <span class="st">&quot;{y1, 0y3} &gt; {y1, y3}&quot;</span> <span class="sc">+</span></span>
-<span id="cb4-18"><a href aria-label="18"></a>  <span class="st">&quot;{0y3, y4} &gt; {y3, y4}&quot;</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-6"><a href aria-label="6"></a><span class="co"># Logit intercepts</span></span>
+<span id="cb4-7"><a href aria-label="7"></a><span class="fu">td_logit_intercept</span>(model_p)</span>
+<span id="cb4-8"><a href aria-label="8"></a><span class="fu">td_logit_intercept</span>(model_p, <span class="at">y_indices =</span> <span class="dv">0</span>, <span class="at">covar =</span> <span class="st">&quot;exposure_drink&quot;</span>)</span>
+<span id="cb4-9"><a href aria-label="9"></a><span class="fu">td_logit_intercept</span>(model_p, <span class="at">y_indices =</span> <span class="dv">1</span>, <span class="at">covar =</span> <span class="st">&quot;exposure_smoke&quot;</span>)</span>
+<span id="cb4-10"><a href aria-label="10"></a><span class="fu">td_logit_intercept</span>(model_p, <span class="at">y_indices =</span> <span class="dv">2</span>, <span class="at">covar =</span> <span class="st">&quot;exposure_mj&quot;</span>)</span>
+<span id="cb4-11"><a href aria-label="11"></a></span>
+<span id="cb4-12"><a href aria-label="12"></a><span class="co"># Co-occurrence motifs</span></span>
+<span id="cb4-13"><a href aria-label="13"></a>model_p <span class="ot">&lt;-</span> model_p <span class="sc">+</span> <span class="st">&quot;{y0, y1}&quot;</span> <span class="sc">+</span> <span class="st">&quot;{y0, y2}&quot;</span> <span class="sc">+</span> <span class="st">&quot;{y1, y2}&quot;</span></span>
+<span id="cb4-14"><a href aria-label="14"></a></span>
+<span id="cb4-15"><a href aria-label="15"></a><span class="co"># Transition motifs</span></span>
+<span id="cb4-16"><a href aria-label="16"></a>model_p <span class="ot">&lt;-</span> model_p <span class="sc">+</span></span>
+<span id="cb4-17"><a href aria-label="17"></a>  <span class="st">&quot;{y0, 0y1} &gt; {y0, y1}&quot;</span> <span class="sc">+</span></span>
+<span id="cb4-18"><a href aria-label="18"></a>  <span class="st">&quot;{y0, 0y2} &gt; {y0, y2}&quot;</span> <span class="sc">+</span></span>
+<span id="cb4-19"><a href aria-label="19"></a>  <span class="st">&quot;{y1, 0y2} &gt; {y1, y2}&quot;</span></span>
+<span id="cb4-20"><a href aria-label="20"></a></span>
+<span id="cb4-21"><a href aria-label="21"></a><span class="fu">init_defm</span>(model_p)</span>
+<span id="cb4-22"><a href aria-label="22"></a>fit_p <span class="ot">&lt;-</span> <span class="fu">defm_mle</span>(model_p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
 </div></div>
 </section>
-<section id="preliminary-resultscaution" class="slide level2">
-<h2>Preliminary results<sup>1</sup></h2>
-<div style="font-size: 80%;">
-<pre><code>                                                     Cross sectional     Panel             
--------------------------------------------------------------------------------------------
-Logit terms                                                                                
-    depression x age_yrs                                0.45 (0.14) **      0.44 (0.20) *  
-    headache x hispanic                                 0.58 (0.23) *       0.74 (0.33) *  
-Co-ocurrence                                                                               
-    {dizziness⁺, headache⁺}                             2.47 (0.29) ***     2.76 (0.42) ***
-    {headache⁺, sleep_prob⁺}                            1.11 (0.27) ***     1.22 (0.36) ***
-    {headache⁺, anxiety⁺}                               0.79 (0.16) ***     1.12 (0.22) ***
-    {sleep_prob⁺, depression⁺}                          2.08 (0.29) ***     1.99 (0.39) ***
-    {anxiety⁺, depression⁺}                             2.36 (0.25) ***     2.67 (0.34) ***
-Transition (rare in this dataset)           
-    {dizziness⁺, anxiety⁻}⇨{dizziness⁺, anxiety⁺}                          -3.26 (0.40) ***
-    {headache⁺, anxiety⁻}⇨{headache⁺, anxiety⁺}                            -0.03 (0.45)    
-    {anxiety⁻, depression⁺}⇨{anxiety⁺, depression⁺}                        -2.01 (0.39) ***
--------------------------------------------------------------------------------------------
-AIC                                                  3655.00             1643.41           
-BIC                                                  3714.86             1708.93           
-N                                                    1084                 583              
-===========================================================================================
-*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05</code></pre>
-</div>
-<div style="font-size: 80%;">
+<section id="reading-the-motifs" class="slide level2">
+<h2>Reading the motifs</h2>
+<div style="font-size: 90%;">
 <ul>
-<li class="fragment">“Enrollment age” and “hispanic” predict depression and headache, respectively.</li>
-<li class="fragment">There is evicende of co-occurrence between some outcomes.</li>
-<li class="fragment">Anxiety following dizziness is less likely.</li>
-<li class="fragment">No evidence of headache leading to anxiety.</li>
-<li class="fragment">Anxiety following previous depression is less likely.</li>
+<li class="fragment"><p>Outcomes are indexed from 0: <code>y0</code> = alcohol, <code>y1</code> = tobacco, <code>y2</code> = marijuana.</p></li>
+<li class="fragment"><p><strong>Co-occurrence</strong> <code>{y0, y1}</code>: counts the times alcohol and tobacco are both equal to 1 in the same wave. A positive coefficient means they co-occur more than the logit terms alone would predict.</p></li>
+<li class="fragment"><p><strong>Higher-order co-occurrence</strong> <code>{y0, y1, y2}</code>: all three at once, on top of the pairwise terms.</p></li>
+<li class="fragment"><p><strong>Transition</strong> <code>{y0, 0y1} &gt; {y0, y1}</code>: alcohol but no tobacco at <span class="math inline">\(t-1\)</span> (the <code>0</code> prefix means “equal to zero”), then both at <span class="math inline">\(t\)</span>. A positive coefficient means alcohol users are more likely to <em>start</em> using tobacco.</p></li>
+<li class="fragment"><p>As in logistic regression, coefficients are log-odds: conditional on the rest of the outcomes and the covariates.</p></li>
 </ul>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn5"><p><text style="font-size: 60%"> The original dataset has been modified by randomly swapping outcome names to protect the privacy of the participants. <strong>No conclusions should be drawn from these analyses</strong>.</text></p></li></ol></aside></section>
+</section>
+<section id="results-cross-sectional-model" class="slide level2">
+<h2>Results: Cross-sectional model</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div style="font-size: 55%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="defm-summary-table" style="margin: 10px auto; border-collapse: collapse; border-spacing: 0px; border-top: 2px solid #000000; border-bottom: 2px solid #000000;">
+<tbody><tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Outcome-specific (logit) terms
+</th>
+</tr>
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Alcohol
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Tobacco
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Marijuana
+</th>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+(Intercept)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-1.29*** (0.35)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-3.81*** (0.56)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-2.42*** (0.51)
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Female
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.43*** (0.12)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-0.71*** (0.18)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.00 (0.17)
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Grades
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-0.18* (0.08)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.04 (0.12)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-0.53*** (0.10)
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Hispanic
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.17*** (0.14)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.07 (0.25)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.96*** (0.27)
+</td>
+</tr>
+<tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Joint and transition (Markov) terms
+</th>
+</tr>
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Main
+</th>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, Tobacco}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+2.06*** (0.27)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+2.38*** (0.24)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Tobacco, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+3.11*** (0.44)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, Tobacco, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-1.75*** (0.48)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 4px 8px; border-top: 1px solid #000000; font-size: 0.8em;">
+N = 1730; AIC = 3997.66; BIC = 4084.95; Log-likelihood = -1982.83<br>*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:40%;">
+<div style="font-size: 75%;">
+<ul>
+<li class="fragment">Females are more likely to use alcohol and less likely to use tobacco.</li>
+<li class="fragment">Higher grades are associated with less alcohol and marijuana use.</li>
+<li class="fragment">Hispanic adolescents are more likely to use alcohol and marijuana.</li>
+<li class="fragment">All three pairs co-occur strongly.</li>
+<li class="fragment">The negative three-way term: using all three is less common than the pairwise terms alone would imply.</li>
+</ul>
+</div>
+</div></div>
+</section>
+<section id="results-panel-model" class="slide level2">
+<h2>Results: Panel model</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<div style="font-size: 55%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="defm-summary-table" style="margin: 10px auto; border-collapse: collapse; border-spacing: 0px; border-top: 2px solid #000000; border-bottom: 2px solid #000000;">
+<tbody><tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Outcome-specific (logit) terms
+</th>
+</tr>
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Alcohol
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Tobacco
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Marijuana
+</th>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+(Intercept)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-0.94*** (0.09)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-3.67*** (0.23)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+-3.75*** (0.23)
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Exposure (alcohol)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.61*** (0.18)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Exposure (tobacco)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.04** (0.34)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+Exposure (marijuana)
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.34*** (0.30)
+</td>
+</tr>
+<tr>
+<th colspan="4" style="padding: 6px 8px 2px 8px; text-align: left; font-style: italic;">
+Joint and transition (Markov) terms
+</th>
+</tr>
+<tr style="border-bottom: 1px solid #000000;">
+<th style="padding: 2px 8px;">
+</th>
+<th style="padding: 2px 8px; text-align: center;">
+Main
+</th>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, Tobacco}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.17*** (0.28)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+2.27*** (0.25)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Tobacco, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+1.54*** (0.23)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, 0Tobacco} &gt; {Alcohol, Tobacco}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.70** (0.23)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Alcohol, 0Marijuana} &gt; {Alcohol, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+0.09 (0.21)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="padding: 2px 8px; text-align: left;">
+{Tobacco, 0Marijuana} &gt; {Tobacco, Marijuana}
+</td>
+<td style="padding: 2px 8px; text-align: center;">
+2.73*** (0.37)
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td colspan="4" style="padding: 4px 8px; border-top: 1px solid #000000; font-size: 0.8em;">
+N = 1161; AIC = 2947.61; BIC = 3008.30; Log-likelihood = -1461.81<br>*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:35%;">
+<div style="font-size: 75%;">
+<ul>
+<li class="fragment">Peer exposure is positively associated with each substance.</li>
+<li class="fragment">Co-occurrence remains after accounting for the previous wave.</li>
+<li class="fragment">Alcohol users (without tobacco) are more likely to start using tobacco.</li>
+<li class="fragment">Tobacco users (without marijuana) are much more likely to start using marijuana.</li>
+<li class="fragment">No evidence of alcohol use leading to marijuana once the other terms are in the model.</li>
+</ul>
+</div>
+</div></div>
+</section>
 <section id="discussion" class="slide level2">
 <h2>Discussion</h2>
 <div style="font-size: 90%;">
 <p><em>Today</em></p>
 <ul>
 <li class="fragment">We use <strong>bipartite ERGMs</strong> to model multiple health outcomes jointly.</li>
-<li class="fragment">We <strong>assume idependence between individuals</strong> (so no suitable for data known to be correlated, like health behaviors!) (multilevel/pooled model).</li>
+<li class="fragment">We <strong>assume independence between individuals</strong> (multilevel/pooled model); in the SNS example, peer influence enters only through the exposure covariates.</li>
 <li class="fragment">The model is available in the <code>defm</code> R package <a href="https://github.com/UofUEpiBio/defm" target="_blank">https://github.com/UofUEpiBio/defm</a>.</li>
-<li class="fragment">We demonstrated the model using data from the SNS study <span class="citation" data-cites="Valente2013">(<a href="#/references" role="doc-biblioref" onclick>Valente et al. 2013</a>)</span> and a (jittered) dataset of US servicemembers’ health conditions.</li>
+<li class="fragment">We demonstrated the model using data from the SNS study <span class="citation" data-cites="Valente2013">(<a href="#/references" role="doc-biblioref" onclick>Valente et al. 2013</a>)</span>: cross-sectional and panel models of alcohol, tobacco, and marijuana use.</li>
 </ul>
 </div>
 <div class="fragment" style="font-size: 90%;">
