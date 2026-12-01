@@ -322,7 +322,7 @@ where [$\textcolor{purple}{\delta_{ij} = \s{\Graph_{ij}^{+}} - \s{\Graph_{ij}^{-
 :::
 
 ::: {.nav-link}
-Appendix: [simulation demo →](#/ergm-simulation) · [reading the coefficients →](#/ergm-coefficients) · [fitting →](#/ergm-fitting)
+Appendix: [the parts of an ERGM →](#/ergm-parts) · [simulation demo →](#/ergm-simulation) · [reading the coefficients →](#/ergm-coefficients) · [fitting →](#/ergm-fitting)
 :::
 
 ## ERGM extensions
@@ -339,12 +339,6 @@ Appendix: [simulation demo →](#/ergm-simulation) · [reading the coefficients 
   - Latent-variable models (Gollini and Caimo, 2025).
 
 - Our work is yet another extension: A bipartite network model where we map individuals to *multiple* outcomes.
-:::
-
-## The parts of an ERGM
-
-::: {style="text-align: center;"}
-![](fig/parts-of-ergm.svg){width="80%" fig-alt="A diagram showing the parts of an ERGM."}
 :::
 
 ## Data structure
@@ -1389,6 +1383,16 @@ summary_table(
 - The likelihoods are not comparable to the constrained models (different support), so AIC/BIC should not be compared across.
 :::
 :::
+:::
+
+## The parts of an ERGM {#ergm-parts visibility="uncounted"}
+
+::: {style="text-align: center;"}
+![](fig/parts-of-ergm.svg){width="80%" fig-alt="A diagram showing the parts of an ERGM."}
+:::
+
+::: {.nav-link}
+[← Back to ERGMs](#/ergms)
 :::
 
 ## ERGMs in practice: physicians who share patients {#ergm-applications style="font-size: 65%;" visibility="uncounted"}
