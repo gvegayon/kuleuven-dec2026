@@ -1,7 +1,7 @@
 <svg class="diagram defm" viewBox="0 0 610 245" role="img" aria-label="Motif {y0, 0y1} > {y0, y1}: alcohol but no tobacco at t-1, then both at t.">
   <defs><marker id="motif-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
-  <line class="tie" x1="40" y1="102" x2="120" y2="30"/>
-  <circle class="person" cx="40" cy="102" r="17"/>
+  <line class="tie" x1="40" y1="102.0" x2="120" y2="30"/>
+  <circle class="person" cx="40" cy="102.0" r="17"/>
   <rect class="behavior" x="120" y="7.0" width="150" height="46" rx="6"/>
   <text class="behavior-text" x="195.0" y="37" text-anchor="middle">Alcohol</text>
   <rect class="behavior-off" x="120" y="79.0" width="150" height="46" rx="6"/>
@@ -9,9 +9,9 @@
   <rect class="behavior-off" x="120" y="151.0" width="150" height="46" rx="6"/>
   <text class="behavior-off-text" x="195.0" y="181" text-anchor="middle">Marijuana</text>
   <line class="step" x1="282" y1="102" x2="318" y2="102" marker-end="url(#motif-arrow)"/>
-  <line class="tie" x1="370" y1="102" x2="450" y2="30"/>
-  <line class="tie-new" x1="370" y1="102" x2="450" y2="102"/>
-  <circle class="person" cx="370" cy="102" r="17"/>
+  <line class="tie" x1="370" y1="102.0" x2="450" y2="30"/>
+  <line class="tie-new" x1="370" y1="102.0" x2="450" y2="102"/>
+  <circle class="person" cx="370" cy="102.0" r="17"/>
   <rect class="behavior" x="450" y="7.0" width="150" height="46" rx="6"/>
   <text class="behavior-text" x="525.0" y="37" text-anchor="middle">Alcohol</text>
   <rect class="behavior" x="450" y="79.0" width="150" height="46" rx="6"/>

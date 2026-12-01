@@ -127,6 +127,38 @@ format:
 :::
 :::
 
+## Behaviors come in bundles {#behavior-bundles}
+
+::: {.columns .photo-row}
+::: {.column width="32%" .fragment}
+![](fig/adolescents-smoking.jpeg){fig-alt="Adolescents in a park; two of them are smoking or vaping."}
+
+**Health**
+
+[Smoking, vaping, drinking]{style="font-size: 70%;"}
+:::
+
+::: {.column width="32%" .fragment}
+![](fig/people-recycling.jpeg){fig-alt="People of different ages sorting bottles, cans, and cardboard into recycling bins."}
+
+**Pro-environmental**
+
+[Recycling, composting, gardening]{style="font-size: 70%;"}
+:::
+
+::: {.column width="32%" .fragment}
+![](fig/people-shopping.jpeg){fig-alt="A couple reading labels in a plant-based and sustainable products aisle."}
+
+**Consumption**
+
+[Plant-based food, sustainable products]{style="font-size: 70%;"}
+:::
+:::
+
+::: {.fragment style="text-align: center; font-size: 80%; margin-top: 1em;"}
+Several related yes/no decisions, made by the **same people**, **over time**.
+:::
+
 ## Not just substance use {style="font-size: 80%;"}
 
 Many behaviors we study come in bundles of related yes/no decisions:
@@ -292,7 +324,7 @@ Figures drawn with `tabulergm` [@tabulergm].
 :::
 
 ::: {.nav-link}
-[Examples of ERGMs in practice (appendix) →](#/ergm-applications)
+[Examples of ERGMs in practice (appendix) →](#ergm-applications)
 :::
 
 ## ERGMs {#ergms}
@@ -322,7 +354,7 @@ where [$\textcolor{purple}{\delta_{ij} = \s{\Graph_{ij}^{+}} - \s{\Graph_{ij}^{-
 :::
 
 ::: {.nav-link}
-Appendix: [the parts of an ERGM →](#/ergm-parts) · [simulation demo →](#/ergm-simulation) · [reading the coefficients →](#/ergm-coefficients) · [fitting →](#/ergm-fitting)
+Appendix: [the parts of an ERGM →](#ergm-parts) · [simulation demo →](#ergm-simulation) · [reading the coefficients →](#ergm-coefficients) · [fitting →](#ergm-fitting)
 :::
 
 ## ERGM extensions
@@ -396,7 +428,7 @@ This case represents the transition from only consuming tobacco to consuming tob
 :::
 
 ::: {.fragment style="font-size: 65%;"}
-Each adolescent, at each wave, is a small **bipartite network**: ties go to the behaviors ever used. Between waves, this adolescent **started alcohol** (red tie). [General case (appendix) →](#/data-structure-general){.nav-link}
+Each adolescent, at each wave, is a small **bipartite network**: ties go to the behaviors ever used. Between waves, this adolescent **started alcohol** (red tie). [General case (appendix) →](#data-structure-general){.nav-link}
 :::
 
 ::: {.fragment style="font-size: 65%;"}
@@ -887,7 +919,7 @@ knitr::kable(
 :::
 
 ::: {.nav-link}
-[What the constraint does (appendix) →](#/constraint-check)
+[What the constraint does (appendix) →](#constraint-check)
 :::
 
 ## Motif census: first-use transitions {style="font-size: 80%;"}
@@ -1071,13 +1103,13 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 :::
 
 ::: {.column width="35%"}
-::: {.incremental style="font-size: 75%;"}
+::: {.incremental style="font-size: 68%;"}
 - Modeling first use (with the constraint).
 - Peer exposure predicts starting tobacco, but not alcohol or marijuana (once sex and grades are in).
 - Females are less likely to start tobacco and marijuana; higher grades, less likely to start marijuana.
 - Substances tend to be started together: strong co-occurrence for all pairs.
 - Starting tobacco after marijuana is less likely than starting both in the same wave (still positive overall).
-- Alternative specifications in the appendix.
+- Appendix: [alternative specifications](#panel-alternatives) and [sex differences in co-occurrence](#panel-female).
 :::
 :::
 
@@ -1161,22 +1193,14 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 
 ## Data structure: the general case {#data-structure-general visibility="uncounted"}
 
-::: {style="text-align: center;"}
-::: {.fragment .fade-in-then-out .absolute width="100%"}
-![](fig/bipartite-diagram-1.svg)
+::: {style="max-width: 90%; margin: 0 auto;"}
+```{=html}
+{{< include fig/diag-defm-general.svg >}}
+```
 :::
 
-::: {.fragment .fade-in-then-out .absolute width="100%"}
-![](fig/bipartite-diagram-2.svg)
-:::
-
-::: {.fragment .fade-in .absolute width="100%"}
-![](fig/bipartite-diagram-3.svg)
-:::
-:::
-
-::: {.nav-link .absolute bottom="0"}
-[← Back to the data structure](#/data-structure-bis)
+::: {.nav-link}
+[← Back to the data structure](#data-structure-bis)
 :::
 
 ## The core idea {visibility="uncounted"}
@@ -1255,10 +1279,10 @@ knitr::kable(
 :::
 
 ::: {.nav-link}
-[← Back to the constraint](#/ever-use)
+[← Back to the constraint](#ever-use)
 :::
 
-## Panel model: alternative specifications {style="font-size: 80%;" visibility="uncounted"}
+## Panel model: alternative specifications {#panel-alternatives style="font-size: 80%;" visibility="uncounted"}
 
 ```{r}
 #| label: sns-panel-alternatives
@@ -1268,6 +1292,7 @@ fit_panel <- function(
     mj_to_tob   = TRUE,
     demo        = TRUE,
     triad       = FALSE,
+    fem_cooc    = FALSE,
     constrained = TRUE
 ) {
 
@@ -1297,6 +1322,9 @@ fit_panel <- function(
   if (triad)
     m <- m + "{y0, y1, y2}"
 
+  if (fem_cooc)
+    m <- m + "{y0, y1} x Female"
+
   if (constrained)
     rule_not_one_to_zero(m, 0:2)
 
@@ -1311,6 +1339,7 @@ alt <- list(
   "Base + three-way co-occurrence"      = fit_panel(mj_to_tob = FALSE, demo = FALSE, triad = TRUE),
   "Base + sex and grades"               = fit_panel(mj_to_tob = FALSE),
   "Base + marijuana → tobacco + sex and grades (main)" = fit_p,
+  "Main + female × {alcohol, tobacco}"  = fit_panel(fem_cooc = TRUE),
   "All of the above"                    = fit_panel(triad = TRUE)
 )
 ```
@@ -1335,7 +1364,11 @@ knitr::kable(
 ```
 
 - Only the marijuana → tobacco transition improves both AIC and BIC.
-- Sex and grades improve AIC but not BIC; the three-way co-occurrence improves neither.
+- Sex and grades improve AIC but not BIC; the three-way co-occurrence and the female × {alcohol, tobacco} interaction improve neither ([details](#panel-female)).
+
+::: {.nav-link}
+[← Back to the panel results](#results-panel-model)
+:::
 
 ## Panel model: base specification {visibility="uncounted"}
 
@@ -1355,6 +1388,62 @@ summary_table(alt[["Base"]], labels = labs, se = "side", digits = 2)
 #| echo: false
 summary_table(alt[["All of the above"]], labels = labs, se = "side", digits = 2)
 ```
+:::
+
+## Panel model: sex differences in co-occurrence {#panel-female visibility="uncounted"}
+
+```{r}
+#| label: sns-panel-female
+#| include: false
+fit_p_fem <- alt[["Main + female × {alcohol, tobacco}"]]
+
+# Same interaction in the cross-sectional model (a new model object:
+# adding terms with + modifies a model in place)
+fit_cs_fem <- with(
+  valentesnsList,
+  new_defm(id = id, Y = Y, X = X, order = 0)
+) +
+  "{y0}" + "{y1}" + "{y2}" +
+  "{y0} x Female" + "{y1} x Female" + "{y2} x Female" +
+  "{y0} x Grades" + "{y1} x Grades" + "{y2} x Grades" +
+  "{y0} x Hispanic" + "{y1} x Hispanic" + "{y2} x Hispanic" +
+  "{y0, y1}" + "{y0, y2}" + "{y1, y2}" + "{y0, y1, y2}" +
+  "{y0, y1} x Female"
+fit_cs_fem <- fit_cs_fem |>
+  init_defm() |>
+  defm_mle()
+
+lr <- function(big, small) 2 * (as.numeric(logLik(big)) - as.numeric(logLik(small)))
+fem_coef <- function(f) {
+  i <- grep("x Female$", names(coef(f)))
+  i <- i[grepl("tobacco\\+", names(coef(f))[i])]
+  sprintf("%.2f (SE %.2f)", coef(f)[i], sqrt(diag(vcov(f)))[i])
+}
+```
+
+::: {.columns}
+::: {.column width="66%"}
+::: {style="font-size: 48%;"}
+```{r}
+#| label: sns-panel-female-table
+#| echo: false
+summary_table(fit_p_fem, labels = labs, se = "side", digits = 2)
+```
+:::
+:::
+
+::: {.column width="34%"}
+::: {style="font-size: 62%;"}
+- Females are less likely to start tobacco: does alcohol--tobacco co-occurrence also differ by sex? Main panel model + `"{y0, y1} x Female"`.
+- Interaction: `r fem_coef(fit_p_fem)`; likelihood-ratio statistic `r sprintf("%.2f", lr(fit_p_fem, fit_p))` (1 df); AIC and BIC both increase.
+- Same in the cross-sectional model: `r fem_coef(fit_cs_fem)`.
+- Alcohol and tobacco go together just as much for females as for males: the sex difference is in the prevalence of each behavior, not in their co-occurrence.
+:::
+
+::: {.nav-link}
+[← Back to the panel results](#results-panel-model)
+:::
+:::
 :::
 
 ## Panel model: without the constraint {visibility="uncounted"}
@@ -1392,7 +1481,7 @@ summary_table(
 :::
 
 ::: {.nav-link}
-[← Back to ERGMs](#/ergms)
+[← Back to ERGMs](#ergms)
 :::
 
 ## ERGMs in practice: physicians who share patients {#ergm-applications style="font-size: 65%;" visibility="uncounted"}
@@ -1416,7 +1505,7 @@ So clustering was left out.
 :::
 
 ::: {.nav-link}
-[← Back to sufficient statistics](#/ergm-terms)
+[← Back to sufficient statistics](#ergm-terms)
 :::
 
 ## ERGMs in practice: whole-brain connectivity {style="font-size: 65%;" visibility="uncounted"}
@@ -1438,7 +1527,7 @@ So clustering was left out.
 :::
 
 ::: {.nav-link}
-[← Back to sufficient statistics](#/ergm-terms)
+[← Back to sufficient statistics](#ergm-terms)
 :::
 
 ## ERGMs in practice: gene regulation {style="font-size: 65%;" visibility="uncounted"}
@@ -1458,7 +1547,7 @@ So clustering was left out.
 :::
 
 ::: {.nav-link}
-[← Back to sufficient statistics](#/ergm-terms)
+[← Back to sufficient statistics](#ergm-terms)
 :::
 
 ## ERGMs in practice: many networks at once {style="font-size: 65%;" visibility="uncounted"}
@@ -1482,7 +1571,7 @@ So clustering was left out.
 :::
 
 ::: {.nav-link}
-[← Back to sufficient statistics](#/ergm-terms)
+[← Back to sufficient statistics](#ergm-terms)
 :::
 
 ## Simulating ERGMs {#ergm-simulation style="font-size: 55%;" visibility="uncounted"}
@@ -1507,10 +1596,10 @@ $$
 \Pr{\GRAPH}{\Graph = \graph; \coef} = \frac{\exp{\theta_{\text{edges}}\,s_{\text{edges}}(\graph) + \theta_{\text{homophily}}\,s_{\text{homophily}}(\graph) + \theta_{\text{mutual}}\,s_{\text{mutual}}(\graph)}}{\normconst{\coef}}
 $$
 
-Simulation uses the conditional probability of a tie ([ERGMs slide](#/ergms)): a sequence of logit draws, one tie at a time.
+Simulation uses the conditional probability of a tie ([ERGMs slide](#ergms)): a sequence of logit draws, one tie at a time.
 
 ::: {.nav-link}
-[← Back to ERGMs](#/ergms)
+[← Back to ERGMs](#ergms)
 :::
 
 ## Reading the coefficients {#ergm-coefficients visibility="uncounted"}
@@ -1528,7 +1617,7 @@ A logistic regression in which each tie's predictors are the other ties.
 :::
 
 ::: {.nav-link}
-[← Back to ERGMs](#/ergms)
+[← Back to ERGMs](#ergms)
 :::
 
 ## Fitting is the hard part {#ergm-fitting style="font-size: 85%;" visibility="uncounted"}
@@ -1559,5 +1648,5 @@ DEFMs avoid this step: each individual's support is small enough to enumerate, s
 :::
 
 ::: {.nav-link}
-[← Back to ERGMs](#/ergms)
+[← Back to ERGMs](#ergms)
 :::

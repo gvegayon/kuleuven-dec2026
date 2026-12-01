@@ -1,0 +1,34 @@
+<svg class="diagram defm" viewBox="0 0 940 335" role="img" aria-label="General case: one individual and outcomes A to D at times 0 and 1; between 0 and 1 the individual started B and ended D.">
+  <defs><marker id="gen-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker><marker id="gen-note" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+  <line class="axis" x1="200" y1="290" x2="760" y2="290" marker-end="url(#gen-arrow)"/><line class="axis" x1="400" y1="280" x2="400" y2="300"/><line class="axis" x1="720" y1="280" x2="720" y2="300"/><text class="small muted" x="400" y="325" text-anchor="middle">0</text><text class="small muted" x="720" y="325" text-anchor="middle">1</text><text class="small muted" x="770" y="296">Time</text>
+  <g>
+  <line class="tie" x1="290" y1="126.0" x2="370" y2="30"/>
+  <line class="tie" x1="290" y1="126.0" x2="370" y2="158"/>
+  <line class="tie" x1="290" y1="126.0" x2="370" y2="222"/>
+  <circle class="person" cx="290" cy="126.0" r="17"/>
+  <rect class="behavior" x="370" y="7.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="400.0" y="37" text-anchor="middle">A</text>
+  <rect class="behavior-off" x="370" y="71.0" width="60" height="46" rx="6"/>
+  <text class="behavior-off-text" x="400.0" y="101" text-anchor="middle">B</text>
+  <rect class="behavior" x="370" y="135.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="400.0" y="165" text-anchor="middle">C</text>
+  <rect class="behavior" x="370" y="199.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="400.0" y="229" text-anchor="middle">D</text>
+  </g>
+  <g class="fragment">
+  <line class="tie" x1="610" y1="126.0" x2="690" y2="30"/>
+  <line class="tie-new" x1="610" y1="126.0" x2="690" y2="94"/>
+  <line class="tie" x1="610" y1="126.0" x2="690" y2="158"/>
+  <line class="tie-gone" x1="610" y1="126.0" x2="690" y2="222"/>
+  <circle class="person" cx="610" cy="126.0" r="17"/>
+  <rect class="behavior" x="690" y="7.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="720.0" y="37" text-anchor="middle">A</text>
+  <rect class="behavior" x="690" y="71.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="720.0" y="101" text-anchor="middle">B</text>
+  <rect class="behavior" x="690" y="135.0" width="60" height="46" rx="6"/>
+  <text class="behavior-text" x="720.0" y="165" text-anchor="middle">C</text>
+  <rect class="behavior-off" x="690" y="199.0" width="60" height="46" rx="6"/>
+  <text class="behavior-off-text" x="720.0" y="229" text-anchor="middle">D</text>
+  </g>
+  <g class="fragment"><path class="note-arrow" d="M150,62 C200,60 260,90 360,94" marker-end="url(#gen-note)"/><text class="small muted" x="10" y="40">Data: presence or</text><text class="small muted" x="10" y="62">absence of ties</text><text class="small muted" x="10" y="84">to outcomes</text><path class="note-arrow" d="M120,212 C150,180 230,140 268,128" marker-end="url(#gen-note)"/><text class="small muted" x="10" y="236">Individuals are</text><text class="small muted" x="10" y="258">modeled individually</text><text class="small muted" x="770" y="100">From 0 to 1, the</text><text class="small muted" x="770" y="122">individual <tspan class="rust">started B</tspan></text><text class="small muted" x="770" y="144">and <tspan class="ended">ended D</tspan></text></g>
+</svg>
