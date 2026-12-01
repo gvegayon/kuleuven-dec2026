@@ -1,0 +1,12 @@
+<svg class="diagram defm" viewBox="0 0 280 200" role="img" aria-label="Motif {y0, y1, y2}: the individual uses all three.">
+  <line class="tie" x1="40" y1="102" x2="120" y2="30"/>
+  <line class="tie" x1="40" y1="102" x2="120" y2="102"/>
+  <line class="tie" x1="40" y1="102" x2="120" y2="174"/>
+  <circle class="person" cx="40" cy="102" r="17"/>
+  <rect class="behavior" x="120" y="7.0" width="150" height="46" rx="6"/>
+  <text class="behavior-text" x="195.0" y="37" text-anchor="middle">Alcohol</text>
+  <rect class="behavior" x="120" y="79.0" width="150" height="46" rx="6"/>
+  <text class="behavior-text" x="195.0" y="109" text-anchor="middle">Tobacco</text>
+  <rect class="behavior" x="120" y="151.0" width="150" height="46" rx="6"/>
+  <text class="behavior-text" x="195.0" y="181" text-anchor="middle">Marijuana</text>
+</svg>
