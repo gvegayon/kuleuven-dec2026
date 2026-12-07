@@ -9,6 +9,7 @@ html-math-method: mathjax
 format:
   revealjs:
     slide-number: true
+    scrollable: true
     footer: Vega Yon -- ggv.cl/kuleuven-dec2026 -- george.vegayon@utah.edu
     theme: ["default", "style.scss"]
     title-slide-attributes: 
@@ -29,81 +30,7 @@ format:
 
 ## Motivation
 
-<!-- Mathematical functions -->
-
-\newcommand{\sufstats}[1]{s\left(#1\right)}
-\renewcommand{\exp}[1]{\mbox{exp}\left\{ {#1} \right\}}
-\renewcommand{\log}[1]{\mbox{log}\left\{ {#1} \right\}}
-\newcommand{\transpose}[1]{{#1}^\mathbf{t}}
-\renewcommand{\t}[1]{\transpose{#1}}
-\newcommand{\s}[1]{\sufstats{#1}}
-\newcommand{\SUFF}{\mathcal{S}}
-\newcommand{\Suff}{\mathbf{S}}
-\newcommand{\suff}{\mathbf{s}}
-\newcommand{\coef}{\boldsymbol{\theta}}
-\newcommand{\weight}{\mathbf{w}}
-\newcommand{\Weight}{\mathbf{W}}
-
-\renewcommand{\Pr}[2]{{\mathbb{P}_{#1}\left(#2\right) }}
-
-<!-- Objects -->
-
-\newcommand{\Graph}{\mathbf{G}}
-\newcommand{\graph}{\mathbf{g}}
-\newcommand{\GRAPH}{\mathcal{G}}
-\newcommand{\Adjmat}{Y}
-\newcommand{\adjmat}{y}
-\newcommand{\ADJMAT}{\mathcal{Y}}
-\newcommand{\INDEPVAR}{\mathcal{X}}
-\newcommand{\Indepvar}{X}
-\newcommand{\indepvar}{x}
-
-\newcommand{\normconst}[1]{\kappa\left(#1\right)}
-
-\newcommand{\isone}[1]{{\boldsymbol{1}\left( #1 \right)}}
-\newcommand{\f}[1]{{f\left(#1\right) }}
-\newcommand{\Prcond}[3]{\Pr{#1}{\left.#2 \vphantom{#3}\;\right|\vphantom{#2}#3}}
-\newcommand{\fcond}[2]{{f\left(#1|#2\right) }}
-\newcommand{\Expected}[1]{{\mathbb{E}\left\{#1\right\}}}
-\newcommand{\ExpectedCond}[2]{{\mathbb{E}\left\{#1{\vphantom  {#2}}\right|\left.{\vphantom  {#1}}#2\right\}}}
-\renewcommand{\exp}[1]{\mbox{exp}\left\{#1\right\}}
-
-\newcommand{\Likelihood}[2]{\text{L}\left(#1 \left|{\vphantom  {#1}}#2\right.\right)}
-
-\newcommand{\loglik}[1]{l\left(#1\right)}
-\newcommand{\logit}[1]{\mbox{logit}\left(#1\right)}
-\newcommand{\logitinv}[1]{\mbox{Logit}^{-1}\left(#1\right)}
-
-<!-- Mathematical Annotation ------------------------------- -->
-
-\newcommand{\pgraph}{\mathbf{x}}
-\newcommand{\snamed}[2]{\s{#1}_{\mbox{#2}}}
-
-<!-- Math operators -->
-
-\newcommand{\tp}[1]{{#1}^{\mathbf{t}}}
-
-<!-- Vector of binary outcomes -->
-
-\newcommand{\y}[1]{y_{{#1}}}
-\newcommand{\Yvec}[1]{\mathbf{Y_{#1}}}
-\newcommand{\yvec}[1]{\mathbf{\y{#1}}}
-\newcommand{\ycal}[1]{\left\{0, 1\right\}^{#1}}
-\newcommand{\ycaltwo}[1]{\mathcal{Y}}
-
-<!-- Sufficient statistic -->
-
-\newcommand{\sstat}[1]{s\left(#1\right)}
-
-<!-- Change statistic -->
-
-\newcommand{\chng}[1]{\delta\left(\y{#1}:0\to1\right)}
-
-\newcommand{\linevec}[2]{\left(\begin{array}{ccc}#1&#2\end{array}\right)}
-
-\renewcommand{\exp}[1]{\mbox{exp}\left\{#1\right\}}
-
-
+{{< include _macros.qmd >}}
 
 ::: {.columns}
 ::: {.column width="55%"}
@@ -159,71 +86,11 @@ format:
 Several related yes/no decisions, made by the **same people**, **over time**.
 :::
 
-## Not just substance use {style="font-size: 80%;"}
-
-Many behaviors we study come in bundles of related yes/no decisions:
-
-<table>
-<thead>
-<tr>
-<th>Domain</th>
-<th>Behaviors</th>
-<th>Example question</th>
-</tr>
-</thead>
-<tbody>
-<tr class="fragment">
-<td>Health</td>
-<td>Smoking, drinking, exercise, diet, vaccination</td>
-<td>Do people who quit smoking also start exercising?</td>
-</tr>
-<tr class="fragment">
-<td>Pro-environmental</td>
-<td>Recycling, eating less meat, public transport, energy saving</td>
-<td>Does recycling go together with eating less meat?</td>
-</tr>
-<tr class="fragment">
-<td>Technology adoption</td>
-<td>Solar panels, heat pump, electric car</td>
-<td>Does installing solar panels lead to buying an electric car?</td>
-</tr>
-<tr class="fragment">
-<td>Pro-social</td>
-<td>Donating money, volunteering, giving blood</td>
-<td>Does giving in one way replace giving in another?</td>
-</tr>
-</tbody>
-</table>
-
-::: {.fragment}
-In all of these, treating each behavior as an independent outcome (*e.g.*, one logistic regression per behavior) rules out the questions we care about most.
+::: {.nav-link}
+[More domains and example questions (appendix) →](#not-just-substance-use)
 :::
 
-## Two kinds of dependence {style="font-size: 85%;"}
-
-::: {.columns}
-::: {.column width="50%" .fragment}
-**Co-occurrence**: *what goes together?*
-
-- Positive: the behaviors are **complements** (smoking and drinking).
-- Negative: the behaviors are **substitutes** (one form of giving replaces another).
-- Can vary across groups (*e.g.*, stronger among women).
-:::
-
-::: {.column width="50%" .fragment}
-**Transitions**: *does one thing lead to another?*
-
-- Positive: adopting A makes adding B more likely (**positive spillover**).
-- Negative: adopting A makes adding B less likely, consistent with **licensing** ("I've done my part").
-- Requires repeated observations of the same people.
-:::
-:::
-
-::: {.fragment style="text-align: center; margin-top: 1em;"}
-The model we present lets you specify and test both, alongside the usual covariates.
-:::
-
-## Types of questions
+## Types of questions {#types-of-questions}
 
 While modeling outcomes jointly, we can ask questions such as:
 
@@ -254,126 +121,20 @@ While modeling outcomes jointly, we can ask questions such as:
 </tbody>
 </table>
 
-
-# Background {background-color="#890000"}
-
-## Sufficient statistics: counting structures {#ergm-terms}
-
-::: {style="font-size: 70%;"}
-Each statistic counts a **local structure**. Its coefficient says whether the network has more or fewer of them than chance, given everything else in the model. Besides the **edges** term (density), the most common are:
-:::
-
-::: {.columns .terms-row style="font-size: 70%;"}
-::: {.column width="20%" .fragment}
-![](fig/term-mutual.png){height="130px"}
-
-### Mutual ties
-
-`mutual`
-
-"I name you, you name me"
-:::
-
-::: {.column width="20%" .fragment}
-![](fig/term-nodematch.png){height="130px"}
-
-### Homophily
-
-`nodematch`
-
-"We are alike"
-:::
-
-::: {.column width="20%" .fragment}
-![](fig/term-gwesp.png){height="130px"}
-
-### Closure
-
-`gwesp`
-
-"Our friends are friends"
-:::
-
-::: {.column width="20%" .fragment}
-![](fig/term-gwdsp.png){height="130px"}
-
-### Shared partners
-
-`gwdsp`
-
-"We know the same people"
-:::
-
-::: {.column width="20%" .fragment}
-![](fig/term-gwdegree.png){height="130px"}
-
-### Popularity
-
-`gwdegree`
-
-"Some have many ties"
-:::
-:::
-
-::: {.takeaway .fragment style="font-size: 75%;"}
-This is what Exponential-family Random Graph Models (ERGMs) do: they measure the **excess or deficit of local structures**.
-:::
-
-::: {style="font-size: 50%; color: #666;"}
-Figures drawn with `tabulergm` [@tabulergm].
+::: {.fragment .takeaway style="font-size: 75%;"}
+**Example:** *Does using tobacco lead to using marijuana?* Among adolescents who use tobacco but not marijuana at $t$, how many use both at $t + 1$?
+$$
+\{\text{Tobacco}_{i,t}, \text{not Marijuana}_{i,t}\} \to \{\text{Tobacco}_{i,t+1}, \text{Marijuana}_{i,t+1}\}
+$$
 :::
 
 ::: {.nav-link}
-[Examples of ERGMs in practice (appendix) →](#ergm-applications)
+[Two kinds of dependence (appendix) →](#two-kinds)
 :::
 
-## ERGMs {#ergms}
+# Methods {background-color="#890000"}
 
-::: {style="font-size: 80%;"}
-ERGMs provide a parametric representation of the distribution of a network $\graph \in \GRAPH$:
-
-$$
-\Pr{\GRAPH}{\Graph = \graph; \coef} = \frac{\exp{\t{\coef}\textcolor{green}{\s{\graph}}}}{\textcolor{red}{\normconst{\coef}}},\quad\graph \in\GRAPH\qquad
-\textcolor{red}{\normconst{\coef}}  = \sum_{\graph'\in\GRAPH}\exp{\t{\coef}\textcolor{green}{\s{\graph'}}}
-$$
-
-::: {.incremental}
-- $\textcolor{green}{\s{\graph}}$ is the key: it captures the essential features of the network structure.
-- $\textcolor{red}{\normconst{\coef}}$ (the normalizing constant) is intractable for most networks: $O\left(2^{n^2}\right)$ possible networks for $n$ nodes.
-- The **conditional distribution** of a tie given the rest of the network is a logit model:
-
-::: {.fragment}
-$$
-\Prcond{\GRAPH}{\Graph_{ij}{=}1}{\Graph_{-ij}; \coef}
-= \frac{1}{1 + \exp{-\t{\coef}\textcolor{purple}{\delta_{ij}}}}
-$$
-
-where [$\textcolor{purple}{\delta_{ij} = \s{\Graph_{ij}^{+}} - \s{\Graph_{ij}^{-}}}$]{style="font-size: 80%"} is how much each statistic changes when the tie $i \to j$ is added.
-:::
-:::
-:::
-
-::: {.nav-link}
-Appendix: [the parts of an ERGM →](#ergm-parts) · [simulation demo →](#ergm-simulation) · [reading the coefficients →](#ergm-coefficients) · [fitting →](#ergm-fitting)
-:::
-
-## ERGM extensions
-
-::: {.incremental style="font-size: 85%;"}
-- The ERGM framework^[@Holland1981; @Frank1986; @Wasserman1996; @Snijders2006; @Robins2007; and many more] has been used for a variety of applications.
-
-- *Multiple* ERGM extensions and other advances in modeling entities jointly exist. A few to highlight:
-
-  -   Generalized Location Systems \[GLS\]^[@buttsModelsGeneralizedLocation2007.].
-  -  (multivariate)<sup>5</sup> Auto-logistic Actor Attribute Models \[ALAAM\]^[@robinsNetworkModelsSocial2001b; @parkerNewNetworkModels2022; see also @almquistLogisticNetworkRegression2014.].
-  -   Exponential-family Random Network Models \[ERNMs\]^[@wangUnderstandingNetworksExponentialfamily2023; @fellowsExponentialFamilyRandom2012; @fellowsExponentialfamilyRandomNetwork2012].
-
-  - Latent-variable models (Gollini and Caimo, 2025).
-
-- Our work is yet another extension: A bipartite network model where we map individuals to *multiple* outcomes.
-:::
-
-## Data structure
+## Data structure {#data-structure}
 
 For each individual $i$, with $T$ time points and $K$ outcomes, we have a data structure that looks like this:
 
@@ -430,20 +191,6 @@ This case represents the transition from only consuming tobacco to consuming tob
 ::: {.fragment style="font-size: 65%;"}
 Each adolescent, at each wave, is a small **bipartite network**: ties go to the behaviors ever used. Between waves, this adolescent **started alcohol** (red tie). [General case (appendix) →](#data-structure-general){.nav-link}
 :::
-
-::: {.fragment style="font-size: 65%;"}
-
-The full likelihood of the model (multilevel/pooled ERGM) is given by:
-
-$$
-\Pr{\ycaltwo{}}{\Yvec{} = \yvec{};\theta} = \left[\prod_{i,t>1}%
-\overbrace{\exp{\sstat{\yvec{i,t}}} \times \normconst{\coef}^{-1}}^{\text{
-Individual probability for } t>1}\right]\times \left[\prod_{i}%
-\overbrace{\Pr{\ycaltwo{}}{\yvec{i,1};\coef}}^\text{Baseline prevalence}
-\right]
-$$
-
-::: 
 
 ## Counting motifs in behaviors {#defm-motifs}
 
@@ -514,12 +261,41 @@ In a DEFM, each individual is a small **bipartite network** (individual → beha
 :::
 
 ::: {.takeaway .fragment style="font-size: 75%;"}
-Same logic as ERGMs: each coefficient measures the **excess or deficit of a motif**, given the rest of the model.
+Same logic as ERGMs (more in the last part of the session): each coefficient measures the **excess or deficit of a motif**, given the rest of the model.
 :::
 
-# Implementation {background-color="#890000"}
+## The full model {#full-model style="font-size: 85%;"}
 
-## The `defm` R package 
+Individual $i$ at time $t$: outcomes $\yvec{it} \in \ycal{K}$, covariates $\indepvar_{it}$, and the previous $m$ waves $\mathbf{h}_{it} = \left(\yvec{i,t-m}, \dots, \yvec{i,t-1}\right)$:
+
+$$
+\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef} =
+\frac{\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{it}, \mathbf{h}_{it}, \indepvar_{it}}}}}{\textcolor{red}{\normconst{\coef, \mathbf{h}_{it}, \indepvar_{it}}}},
+\qquad
+\textcolor{red}{\normconst{\cdot}} = \sum_{\yvec{}' \in \ycaltwo{}(\mathbf{h}_{it})}\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{}', \mathbf{h}_{it}, \indepvar_{it}}}}
+$$
+
+::: {.fragment}
+Assuming independence between individuals, the likelihood is a product (a pooled ERGM):
+
+$$
+\Likelihood{\coef}{\yvec{}} = \prod_{i}\left[\prod_{t > m}
+\overbrace{\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef}}^{\text{Transitions}}\right]\times
+\overbrace{\Pr{}{\yvec{i,1}, \dots, \yvec{i,m};\coef}}^{\text{Baseline prevalence}}
+$$
+:::
+
+::: {.incremental}
+- $\textcolor{green}{\sstat{\cdot}}$ counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.
+- $\ycaltwo{}(\mathbf{h}_{it})$ is the **support**: at most $2^K$ configurations, so $\textcolor{red}{\normconst{\cdot}}$ is computed **exactly** (no MCMC). It can be constrained (*e.g.*, ever use cannot go back to 0).
+- $m = 0$ gives a cross-sectional model; without motifs involving two or more outcomes, it reduces to $K$ logistic regressions.
+:::
+
+::: {.nav-link}
+[Core idea →](#core-idea) · [ERGM extensions →](#ergm-extensions)
+:::
+
+## The `defm` R package {#defm-package}
 
 ::::: columns
 ::: {.column .incremental width="55%"}
@@ -534,6 +310,12 @@ Same logic as ERGMs: each coefficient measures the **excess or deficit of a moti
 ![](fig/ergm-computing.svg){width="100%"}
 :::
 :::::
+
+::: {.nav-link}
+[A first example with `defm` (appendix) →](#defm-example)
+:::
+
+# Data: the SNS dataset {background-color="#890000"}
 
 ## The Social Networks Study (SNS)
 
@@ -716,72 +498,6 @@ Exposure: proportion of friends who have used the substance (not defined at an i
 :::
 :::
 
-## Example 
-
-The following example uses data from the SNS study [@Valente2013]
-
-::: {.columns style="font-size: 80%;"}
-
-::: {.column width="50%" .fragment}
-```{r}
-#| label: example
-#| echo: true
-#| output-location: fragment
-# Loading the package and the data
-library(defm)
-data(valentesnsList)
-
-# Reading the data and adding terms
-mymodel <- with(
-  valentesnsList,
-  new_defm(id = id, Y = Y, X = X, order = 1)
-) +
-  "{y0}" + "{y1}" + "{y2}" +
-  "{y0} x exposure_drink" +
-  "{y1} x exposure_smoke" +
-  "{y2} x exposure_mj" +
-  "{y1, 0y2} > {y1, y2}"
-
-# Ever use can't go back to 0
-rule_not_one_to_zero(mymodel, 0:2)
-```
-:::
-
-::: {.column width="48%" .fragment}
-```{r}
-# Initializing the model (and printing)
-init_defm(mymodel, FALSE) |>
-  print()
-```
-:::
-
-:::
-
-## Example (cont.)
-
-::: {.columns}
-
-::: {.column width="40%" .incremental}
-- The Logit intercepts are specific to individual outcomes.
-- Without motifs, the model reduces to a set of independent logistic regressions.
-- In this example, we are using longitudinal data, so we can use the transition motifs.
-- Ever use can't go back to 0, so we constrain the support (more on this later).
-:::
-
-::: {.column width="60%" style="font-size: 70%;"}
-
-```{r}
-#| label: example-fit
-#| echo: false
-mymodel |>
-  defm_mle() |>
-  summary_table()
-```
-
-:::
-:::
-
-
 # Substance use among adolescents {background-color="#890000"}
 
 ```{r}
@@ -803,34 +519,7 @@ labs <- c(
 )
 ```
 
-## Data {style="font-size: 80%;"}
-
-::: {.columns}
-::: {.column width="55%"}
-- Data from the SNS study [@Valente2013]: `r length(unique(valentesnsList$id))` adolescents followed for up to four waves (`r nrow(Y)` person-waves).
-
-- Three outcomes: ever used **alcohol**, **tobacco**, and **marijuana**.
-
-- Covariates: sex, grades, Hispanic ethnicity, and **peer exposure** (proportion of friends who have used each substance).
-
-- Peer exposure is the only piece of network information we use; individuals are treated as independent.
-:::
-
-::: {.column width="45%"}
-```{r}
-#| label: sns-prevalence
-#| echo: false
-prev <- data.frame(
-  Outcome = labs[colnames(Y)],
-  Users   = colSums(Y),
-  Percent = sprintf("%.1f%%", colMeans(Y) * 100)
-)
-knitr::kable(prev, row.names = FALSE, align = "lrr")
-```
-:::
-:::
-
-## Outcomes are not independent {style="font-size: 80%;"}
+## Outcomes are not independent {#outcomes-are-not-independent style="font-size: 80%;"}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -878,48 +567,8 @@ knitr::kable(
 :::
 :::
 
-## Ever use: no going back {#ever-use style="font-size: 80%;"}
-
-::: {.columns}
-::: {.column width="50%"}
-::: {style="font-size: 80%;"}
-```{r}
-#| label: sns-transitions
-#| echo: false
-# Transitions between consecutive waves of the same individual
-id   <- valentesnsList$id
-has_prev <- c(FALSE, id[-1] == id[-length(id)])
-now  <- Y[has_prev, , drop = FALSE]
-prev <- Y[which(has_prev) - 1, , drop = FALSE]
-
-trans <- sapply(colnames(Y), \(j) c(
-  "0 → 0" = sum(prev[, j] == 0 & now[, j] == 0),
-  "0 → 1" = sum(prev[, j] == 0 & now[, j] == 1),
-  "1 → 1" = sum(prev[, j] == 1 & now[, j] == 1),
-  "1 → 0" = sum(prev[, j] == 1 & now[, j] == 0)
-))
-colnames(trans) <- labs[colnames(Y)]
-
-knitr::kable(
-  data.frame(Transition = rownames(trans), trans, check.names = FALSE),
-  row.names = FALSE,
-  align     = "lrrr"
-)
-```
-:::
-:::
-
-::: {.column width="50%" .incremental}
-- The outcomes are *ever* used: once an adolescent reports a substance, it stays at 1.
-- In the data, 1 → 0 never happens.
-- But the model does not know that: by default, the support includes $y_{t-1} = 1 \to y_t = 0$.
-- We need to **constrain the support**: if $y_{j,t-1} = 1$, then $y_{j,t}$ is fixed at 1.
-- In `defm`: `rule_not_one_to_zero(model, 0:2)`.
-:::
-:::
-
 ::: {.nav-link}
-[What the constraint does (appendix) →](#constraint-check)
+[The SNS data at a glance (appendix) →](#sns-data-summary)
 :::
 
 ## Motif census: first-use transitions {style="font-size: 80%;"}
@@ -976,7 +625,7 @@ knitr::kable(
 :::
 :::
 
-## Model fitting {style="font-size: 80%;"}
+## Model fitting {#model-fitting style="font-size: 80%;"}
 
 A combination of functions and special syntax
 
@@ -1046,20 +695,8 @@ fit_p <- model_p |>
 :::
 :::
 
-## Reading the motifs
-
-::: {.incremental style="font-size: 90%;"}
-- Outcomes are indexed from 0: `y0` = alcohol, `y1` = tobacco, `y2` = marijuana.
-
-- **Single outcome** `{y0}`: the logit intercept for alcohol; `{y0} x Female` interacts it with a covariate.
-
-- **Co-occurrence** `{y0, y1}`: counts the times alcohol and tobacco are both equal to 1 in the same wave. A positive coefficient means they co-occur more than the logit terms alone would predict.
-
-- **Higher-order co-occurrence** `{y0, y1, y2}`: all three at once, on top of the pairwise terms.
-
-- **Transition** `{y0, 0y1} > {y0, y1}`: alcohol but no tobacco at $t-1$ (the `0` prefix means "equal to zero"), then both at $t$. It adds to the co-occurrence term: a positive (negative) coefficient means starting tobacco is more (less) likely when alcohol use came *first* than when both start in the same wave.
-
-- As in logistic regression, coefficients are log-odds: conditional on the rest of the outcomes and the covariates.
+::: {.nav-link}
+Appendix: [reading the motifs →](#reading-motifs) · [ever use: no going back →](#ever-use)
 :::
 
 ## Results: Cross-sectional model
@@ -1115,23 +752,13 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 
 :::
 
-## Assumption: independence between individuals {style="font-size: 85%;"}
+# Discussion {background-color="#890000"}
+
+## Beyond independence: networks and behaviors together {#beyond-independence style="font-size: 85%;"}
 
 ::: {.incremental}
-- The SNS data are **network data**, but in our models each adolescent is a separate, independent draw: the likelihood is a product over individuals (a pooled ERGM).
+- Our models treat adolescents as **independent**; the network enters only through peer exposure, a fixed covariate ([why this matters →](#independence)).
 
-- This is the setting `defm` is built for: many small, independent units (people, waves) with several binary outcomes each.
-
-- The network enters only through **peer exposure**, a covariate computed from the friends' behavior and treated as fixed.
-
-- But friends' behaviors are not independent: friends influence each other, and adolescents also choose friends who are like them (influence *vs* selection).
-
-- A covariate cannot capture that two-way dependence: a better approach models the **network and the behaviors at the same time**.
-:::
-
-## Beyond independence: networks and behaviors together {style="font-size: 85%;"}
-
-::: {.incremental}
 - Social network analysis has tools for this:
 
   - **Stochastic actor-oriented models** (SAOMs) for the co-evolution of networks and behaviors in longitudinal data [@snijdersStochasticActorOriented1996; @Snijders2010]; *e.g.*, smoking diffusion in these same Los Angeles schools [@delaHaye2019].
@@ -1191,19 +818,99 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 ::: {#refs}
 :::
 
-## Data structure: the general case {#data-structure-general visibility="uncounted"}
+## Not just substance use {#not-just-substance-use style="font-size: 80%;" visibility="uncounted"}
 
-::: {style="max-width: 90%; margin: 0 auto;"}
-```{=html}
-{{< include fig/diag-defm-general.svg >}}
-```
+Many behaviors we study come in bundles of related yes/no decisions:
+
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Behaviors</th>
+<th>Example question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="fragment">
+<td>Health</td>
+<td>Smoking, drinking, exercise, diet, vaccination</td>
+<td>Do people who quit smoking also start exercising?</td>
+</tr>
+<tr class="fragment">
+<td>Pro-environmental</td>
+<td>Recycling, eating less meat, public transport, energy saving</td>
+<td>Does recycling go together with eating less meat?</td>
+</tr>
+<tr class="fragment">
+<td>Technology adoption</td>
+<td>Solar panels, heat pump, electric car</td>
+<td>Does installing solar panels lead to buying an electric car?</td>
+</tr>
+<tr class="fragment">
+<td>Pro-social</td>
+<td>Donating money, volunteering, giving blood</td>
+<td>Does giving in one way replace giving in another?</td>
+</tr>
+</tbody>
+</table>
+
+::: {.fragment}
+In all of these, treating each behavior as an independent outcome (*e.g.*, one logistic regression per behavior) rules out the questions we care about most.
 :::
 
 ::: {.nav-link}
-[← Back to the data structure](#data-structure-bis)
+[← Back to behaviors come in bundles](#behavior-bundles)
 :::
 
-## The core idea {visibility="uncounted"}
+## Two kinds of dependence {#two-kinds style="font-size: 85%;" visibility="uncounted"}
+
+::: {.columns}
+::: {.column width="50%" .fragment}
+**Co-occurrence**: *what goes together?*
+
+- Positive: the behaviors are **complements** (smoking and drinking).
+- Negative: the behaviors are **substitutes** (one form of giving replaces another).
+- Can vary across groups (*e.g.*, stronger among women).
+:::
+
+::: {.column width="50%" .fragment}
+**Transitions**: *does one thing lead to another?*
+
+- Positive: adopting A makes adding B more likely (**positive spillover**).
+- Negative: adopting A makes adding B less likely, consistent with **licensing** ("I've done my part").
+- Requires repeated observations of the same people.
+:::
+:::
+
+::: {.fragment style="text-align: center; margin-top: 1em;"}
+The model we present lets you specify and test both, alongside the usual covariates.
+:::
+
+::: {.nav-link}
+[← Back to the types of questions](#types-of-questions)
+:::
+
+## ERGM extensions {#ergm-extensions visibility="uncounted"}
+
+::: {.incremental style="font-size: 85%;"}
+- The ERGM framework^[@Holland1981; @Frank1986; @Wasserman1996; @Snijders2006; @Robins2007; and many more] has been used for a variety of applications.
+
+- *Multiple* ERGM extensions and other advances in modeling entities jointly exist. A few to highlight:
+
+  -   Generalized Location Systems \[GLS\]^[@buttsModelsGeneralizedLocation2007.].
+  -  (multivariate)<sup>5</sup> Auto-logistic Actor Attribute Models \[ALAAM\]^[@robinsNetworkModelsSocial2001b; @parkerNewNetworkModels2022; see also @almquistLogisticNetworkRegression2014.].
+  -   Exponential-family Random Network Models \[ERNMs\]^[@wangUnderstandingNetworksExponentialfamily2023; @fellowsExponentialFamilyRandom2012; @fellowsExponentialfamilyRandomNetwork2012].
+
+  - Latent-variable models (Gollini and Caimo, 2025).
+
+- Our work is yet another extension: A bipartite network model where we map individuals to *multiple* outcomes.
+:::
+
+::: {.nav-link}
+[← Back to the full model](#full-model)
+:::
+
+## The core idea {#core-idea visibility="uncounted"}
 
 [ $$
 \left.\begin{array}{rl}
@@ -1227,6 +934,170 @@ $$ ]{style="font-size:80%;"}
 -   The right-hand side of the diagram shows how a set of independent Logistic models can be combined and extended by incorporating $s(\cdot)$.
 
 -   Moreover, if none of the sufficient statistics features more than one outcome, then the model is reduced to a logistic regression.
+
+::: {.nav-link}
+[← Back to the full model](#full-model)
+:::
+
+## Data structure: the general case {#data-structure-general visibility="uncounted"}
+
+::: {style="max-width: 90%; margin: 0 auto;"}
+```{=html}
+{{< include fig/diag-defm-general.svg >}}
+```
+:::
+
+::: {.nav-link}
+[← Back to the data structure](#data-structure-bis)
+:::
+
+## Example {#defm-example visibility="uncounted"}
+
+The following example uses data from the SNS study [@Valente2013]
+
+::: {.columns style="font-size: 80%;"}
+
+::: {.column width="50%" .fragment}
+```{r}
+#| label: example
+#| echo: true
+#| output-location: fragment
+# Loading the package and the data
+library(defm)
+data(valentesnsList)
+
+# Reading the data and adding terms
+mymodel <- with(
+  valentesnsList,
+  new_defm(id = id, Y = Y, X = X, order = 1)
+) +
+  "{y0}" + "{y1}" + "{y2}" +
+  "{y0} x exposure_drink" +
+  "{y1} x exposure_smoke" +
+  "{y2} x exposure_mj" +
+  "{y1, 0y2} > {y1, y2}"
+
+# Ever use can't go back to 0
+rule_not_one_to_zero(mymodel, 0:2)
+```
+:::
+
+::: {.column width="48%" .fragment}
+```{r}
+# Initializing the model (and printing)
+init_defm(mymodel, FALSE) |>
+  print()
+```
+:::
+
+:::
+
+::: {.nav-link}
+[← Back to the `defm` package](#defm-package)
+:::
+
+## Example (cont.) {visibility="uncounted"}
+
+::: {.columns}
+
+::: {.column width="40%" .incremental}
+- The Logit intercepts are specific to individual outcomes.
+- Without motifs, the model reduces to a set of independent logistic regressions.
+- In this example, we are using longitudinal data, so we can use the transition motifs.
+- Ever use can't go back to 0, so we constrain the support (more on this later).
+:::
+
+::: {.column width="60%" style="font-size: 70%;"}
+
+```{r}
+#| label: example-fit
+#| echo: false
+mymodel |>
+  defm_mle() |>
+  summary_table()
+```
+
+:::
+:::
+
+::: {.nav-link}
+[← Back to the `defm` package](#defm-package)
+:::
+
+## The SNS data at a glance {#sns-data-summary style="font-size: 80%;" visibility="uncounted"}
+
+::: {.columns}
+::: {.column width="55%"}
+- Data from the SNS study [@Valente2013]: `r length(unique(valentesnsList$id))` adolescents followed for up to four waves (`r nrow(Y)` person-waves).
+
+- Three outcomes: ever used **alcohol**, **tobacco**, and **marijuana**.
+
+- Covariates: sex, grades, Hispanic ethnicity, and **peer exposure** (proportion of friends who have used each substance).
+
+- Peer exposure is the only piece of network information we use; individuals are treated as independent.
+:::
+
+::: {.column width="45%"}
+```{r}
+#| label: sns-prevalence
+#| echo: false
+prev <- data.frame(
+  Outcome = labs[colnames(Y)],
+  Users   = colSums(Y),
+  Percent = sprintf("%.1f%%", colMeans(Y) * 100)
+)
+knitr::kable(prev, row.names = FALSE, align = "lrr")
+```
+:::
+:::
+
+::: {.nav-link}
+[← Back to the outcomes](#outcomes-are-not-independent)
+:::
+
+## Ever use: no going back {#ever-use style="font-size: 80%;" visibility="uncounted"}
+
+::: {.columns}
+::: {.column width="50%"}
+::: {style="font-size: 80%;"}
+```{r}
+#| label: sns-transitions
+#| echo: false
+# Transitions between consecutive waves of the same individual
+id   <- valentesnsList$id
+has_prev <- c(FALSE, id[-1] == id[-length(id)])
+now  <- Y[has_prev, , drop = FALSE]
+prev <- Y[which(has_prev) - 1, , drop = FALSE]
+
+trans <- sapply(colnames(Y), \(j) c(
+  "0 → 0" = sum(prev[, j] == 0 & now[, j] == 0),
+  "0 → 1" = sum(prev[, j] == 0 & now[, j] == 1),
+  "1 → 1" = sum(prev[, j] == 1 & now[, j] == 1),
+  "1 → 0" = sum(prev[, j] == 1 & now[, j] == 0)
+))
+colnames(trans) <- labs[colnames(Y)]
+
+knitr::kable(
+  data.frame(Transition = rownames(trans), trans, check.names = FALSE),
+  row.names = FALSE,
+  align     = "lrrr"
+)
+```
+:::
+:::
+
+::: {.column width="50%" .incremental}
+- The outcomes are *ever* used: once an adolescent reports a substance, it stays at 1.
+- In the data, 1 → 0 never happens.
+- But the model does not know that: by default, the support includes $y_{t-1} = 1 \to y_t = 0$.
+- We need to **constrain the support**: if $y_{j,t-1} = 1$, then $y_{j,t}$ is fixed at 1.
+- In `defm`: `rule_not_one_to_zero(model, 0:2)`.
+:::
+:::
+
+::: {.nav-link}
+[What the constraint does →](#constraint-check) · [← Back to model fitting](#model-fitting)
+:::
 
 ## What the constraint does {#constraint-check style="font-size: 80%;" visibility="uncounted"}
 
@@ -1280,6 +1151,26 @@ knitr::kable(
 
 ::: {.nav-link}
 [← Back to the constraint](#ever-use)
+:::
+
+## Reading the motifs {#reading-motifs visibility="uncounted"}
+
+::: {.incremental style="font-size: 90%;"}
+- Outcomes are indexed from 0: `y0` = alcohol, `y1` = tobacco, `y2` = marijuana.
+
+- **Single outcome** `{y0}`: the logit intercept for alcohol; `{y0} x Female` interacts it with a covariate.
+
+- **Co-occurrence** `{y0, y1}`: counts the times alcohol and tobacco are both equal to 1 in the same wave. A positive coefficient means they co-occur more than the logit terms alone would predict.
+
+- **Higher-order co-occurrence** `{y0, y1, y2}`: all three at once, on top of the pairwise terms.
+
+- **Transition** `{y0, 0y1} > {y0, y1}`: alcohol but no tobacco at $t-1$ (the `0` prefix means "equal to zero"), then both at $t$. It adds to the co-occurrence term: a positive (negative) coefficient means starting tobacco is more (less) likely when alcohol use came *first* than when both start in the same wave.
+
+- As in logistic regression, coefficients are log-odds: conditional on the rest of the outcomes and the covariates.
+:::
+
+::: {.nav-link}
+[← Back to model fitting](#model-fitting)
 :::
 
 ## Panel model: alternative specifications {#panel-alternatives style="font-size: 80%;" visibility="uncounted"}
@@ -1474,179 +1365,20 @@ summary_table(
 :::
 :::
 
-## The parts of an ERGM {#ergm-parts visibility="uncounted"}
-
-::: {style="text-align: center;"}
-![](fig/parts-of-ergm.svg){width="80%" fig-alt="A diagram showing the parts of an ERGM."}
-:::
-
-::: {.nav-link}
-[← Back to ERGMs](#ergms)
-:::
-
-## ERGMs in practice: physicians who share patients {#ergm-applications style="font-size: 65%;" visibility="uncounted"}
-
-::: {.columns}
-::: {.column width="58%"}
-![Physicians at two Indiana hospitals, tied when they share Medicare patients, coloured by specialty. Fig. 3 of @moen_analysis_2016.](fig/app-moen2016-physicians.jpg){width="100%"}
-:::
-
-::: {.column width="42%"}
-**Question:** do physicians share patients with others of the **same specialty** (homophily), and does the network explain differences in evidence-based care?
-
-**ERGM:** edges + degree + homophily on specialty and other traits, one network per hospital.
-
-::: {.fragment}
-**But:** "ERGMs do not converge or yield plausible estimates for our physician network when including [...] geometric weighted edgewise shared-partner network statistics" [@moen_analysis_2016].
-
-So clustering was left out.
-:::
-:::
-:::
-
-::: {.nav-link}
-[← Back to sufficient statistics](#ergm-terms)
-:::
-
-## ERGMs in practice: whole-brain connectivity {style="font-size: 65%;" visibility="uncounted"}
-
-::: {.columns}
-::: {.column width="55%"}
-![A functional brain network (fMRI, 90 regions) drawn in brain space. Fig. 1 of @simpson_exponential_2011, CC BY.](fig/app-simpson2011-brain.png){width="100%"}
-:::
-
-::: {.column width="45%"}
-**Question:** which local patterns produce the brain's global organisation?
-
-**Finding:** after edges, **clustering** (`gwesp`) is the strongest term [@simpson_exponential_2011].
-
-::: {.fragment}
-**Many brains at once:** @lehmann_characterising_2021 fit ERGMs to the networks of a whole group (young vs older adults) and find group differences in `gwnsp`.
-:::
-:::
-:::
-
-::: {.nav-link}
-[← Back to sufficient statistics](#ergm-terms)
-:::
-
-## ERGMs in practice: gene regulation {style="font-size: 65%;" visibility="uncounted"}
-
-::: {.columns}
-::: {.column width="62%"}
-![The *E. coli* regulatory network; node size by in-degree (a) and out-degree (b); self-regulating operons in red. Fig. 5 of @stivala_testing_2021, CC BY.](fig/app-stivala2021-ecoli.png){width="100%"}
-:::
-
-::: {.column width="38%"}
-**Question:** are some motifs, such as the **feed-forward loop**, more common than chance?
-
-**ERGM:** the motifs are model terms, tested together while accounting for degree.
-
-**Finding:** feed-forward loops (transitive triangles) are over-represented in *E. coli* and yeast regulatory networks [@stivala_testing_2021].
-:::
-:::
-
-::: {.nav-link}
-[← Back to sufficient statistics](#ergm-terms)
-:::
-
-## ERGMs in practice: many networks at once {style="font-size: 65%;" visibility="uncounted"}
-
-::: {.columns}
-::: {.column width="45%"}
-![All 99 resident--provider contact networks from US nursing homes; providers in blue, residents in green. From @vegayon_ltcf_2027, CC BY.](fig/app-vegayon2027-nursing-homes.png){width="92%"}
-:::
-
-::: {.column width="55%"}
-**Question:** do providers' contacts cluster residents with the same clinical risks (cohorting), *e.g.*, drug-resistant organisms?
-
-**One model, 93 networks:** a pooled (multilevel) bipartite ERGM. Heterogeneity across networks enters as interactions:
-
-- edges × centred log number of residents and of providers,
-- state-specific edges,
-- shared partners (`gwdsp`) × log size.
-
-**Finding:** residents with wound care, bedridden or on a ventilator have more contacts; no cohorting-like sharing by resistant-organism status [@vegayon_ltcf_2027].
-:::
-:::
-
-::: {.nav-link}
-[← Back to sufficient statistics](#ergm-terms)
-:::
-
-## Simulating ERGMs {#ergm-simulation style="font-size: 55%;" visibility="uncounted"}
-
-```{=html}
-<div class="ergm-widget" id="ergm-demo" style="font-size: 150%;"></div>
-<script>ERGMWidget.mount(
-  document.getElementById("ergm-demo"), {
-    height: 260,
-    model: ["edges", "nodematch", "mutual"],
-    theta: {edges: -3, nodematch: 0, mutual: 0},
-    stepsPerFrame: 20,
-    n: 60,
-    controls: {n: false, meanDegree: false}
-    }
-);</script>
-```
-
-Probability function:
-
-$$
-\Pr{\GRAPH}{\Graph = \graph; \coef} = \frac{\exp{\theta_{\text{edges}}\,s_{\text{edges}}(\graph) + \theta_{\text{homophily}}\,s_{\text{homophily}}(\graph) + \theta_{\text{mutual}}\,s_{\text{mutual}}(\graph)}}{\normconst{\coef}}
-$$
-
-Simulation uses the conditional probability of a tie ([ERGMs slide](#ergms)): a sequence of logit draws, one tie at a time.
-
-::: {.nav-link}
-[← Back to ERGMs](#ergms)
-:::
-
-## Reading the coefficients {#ergm-coefficients visibility="uncounted"}
-
-Because the conditional is a logit, each coefficient is a **log-odds ratio**, holding the rest of the network fixed:
+## Assumption: independence between individuals {#independence style="font-size: 85%;" visibility="uncounted"}
 
 ::: {.incremental}
-- $\theta_{\text{homophily}} = 1$: a tie between two alike nodes has $e^{1} \approx 2.7$ times the odds of a tie between two unlike ones.
-- $\theta_{\text{mutual}} = 2$: a tie that reciprocates an existing one has $e^{2} \approx 7.4$ times the odds.
-- $\theta_{\text{edges}} = -3$: the baseline. A tie that creates nothing else has probability $\approx 0.05$.
-:::
+- The SNS data are **network data**, but in our models each adolescent is a separate, independent draw: the likelihood is a product over individuals (a pooled ERGM).
 
-::: {.takeaway .fragment}
-A logistic regression in which each tie's predictors are the other ties.
-:::
+- This is the setting `defm` is built for: many small, independent units (people, waves) with several binary outcomes each.
 
-::: {.nav-link}
-[← Back to ERGMs](#ergms)
-:::
+- The network enters only through **peer exposure**, a covariate computed from the friends' behavior and treated as fixed.
 
-## Fitting is the hard part {#ergm-fitting style="font-size: 85%;" visibility="uncounted"}
+- But friends' behaviors are not independent: friends influence each other, and adolescents also choose friends who are like them (influence *vs* selection).
 
-::: {.columns}
-::: {.column width="55%"}
-The normalizing constant adds over **every possible network**:
-
-$$
-\normconst{\coef} = \sum_{\graph' \in \GRAPH} \exp{\t{\coef}\s{\graph'}}
-$$
-
-::: {.incremental}
-- A directed network with $n$ nodes has $2^{n(n-1)}$ possible configurations. With $n = 10$, that is $2^{90} \approx 10^{27}$.
-- So the likelihood is **approximated by simulation** (Markov chain Monte Carlo maximum likelihood, MCMC-MLE).
-:::
-:::
-
-::: {.column width="45%" .fragment}
-```{=html}
-{{< include fig/diag-mcmle-loop.svg >}}
-```
-:::
-:::
-
-::: {.takeaway .fragment}
-DEFMs avoid this step: each individual's support is small enough to enumerate, so the likelihood is computed exactly.
+- A covariate cannot capture that two-way dependence: a better approach models the **network and the behaviors at the same time**.
 :::
 
 ::: {.nav-link}
-[← Back to ERGMs](#ergms)
+[← Back to beyond independence](#beyond-independence)
 :::

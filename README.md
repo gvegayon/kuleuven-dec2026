@@ -8,6 +8,8 @@ Seminar, KU Leuven, Leuven, Belgium (December 2026)
 
 Slides: <https://ggv.cl/kuleuven-dec2026>
 
+Third part of the session, *A brief intro to egocentric ERGMs* ([`intro-ego-ergms.qmd`](intro-ego-ergms.qmd)): <https://ggv.cl/kuleuven-dec2026/intro-ego-ergms.html>
+
 ## Abstract
 
 Smoking rarely happens in isolation from other behaviors. Substance-use behaviors tend to occur together, and starting one often makes starting another more likely. Yet a common approach, fitting a separate models for each behavior, treats them as independent. The same issue comes up in many other settings: pro-environmental actions such as recycling, eating less meat, and using public transport; the adoption of technologies such as solar panels and electric cars; and pro-social behaviors such as donating and volunteering. In each case, two questions matter: which behaviors go together (co-occurrence), and does one lead to another over time (transitions)?
@@ -27,8 +29,9 @@ George G. Vega Yon, Ph.D., is an Associate Research Professor in the Division of
 
 ## Building the slides
 
-The slides are written in Quarto (`index.qmd`) and rendered as a reveal.js presentation. Rendering requires R with the `defm` package installed:
+The session has three parts: this talk (`index.qmd`), a colleague's presentation, and a brief intro to egocentric ERGMs (`intro-ego-ergms.qmd`). Both decks are written in Quarto, rendered as reveal.js presentations, and share the LaTeX macros in `_macros.qmd`. Rendering `index.qmd` requires R with the `defm` package installed:
 
 ```sh
 quarto render index.qmd
+quarto render intro-ego-ergms.qmd
 ```

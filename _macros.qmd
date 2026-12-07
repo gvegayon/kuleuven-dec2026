@@ -1,0 +1,73 @@
+<!-- Mathematical functions -->
+
+\newcommand{\sufstats}[1]{s\left(#1\right)}
+\renewcommand{\exp}[1]{\mbox{exp}\left\{ {#1} \right\}}
+\renewcommand{\log}[1]{\mbox{log}\left\{ {#1} \right\}}
+\newcommand{\transpose}[1]{{#1}^\mathbf{t}}
+\renewcommand{\t}[1]{\transpose{#1}}
+\newcommand{\s}[1]{\sufstats{#1}}
+\newcommand{\SUFF}{\mathcal{S}}
+\newcommand{\Suff}{\mathbf{S}}
+\newcommand{\suff}{\mathbf{s}}
+\newcommand{\coef}{\boldsymbol{\theta}}
+\newcommand{\weight}{\mathbf{w}}
+\newcommand{\Weight}{\mathbf{W}}
+
+\renewcommand{\Pr}[2]{{\mathbb{P}_{#1}\left(#2\right) }}
+
+<!-- Objects -->
+
+\newcommand{\Graph}{\mathbf{G}}
+\newcommand{\graph}{\mathbf{g}}
+\newcommand{\GRAPH}{\mathcal{G}}
+\newcommand{\Adjmat}{Y}
+\newcommand{\adjmat}{y}
+\newcommand{\ADJMAT}{\mathcal{Y}}
+\newcommand{\INDEPVAR}{\mathcal{X}}
+\newcommand{\Indepvar}{X}
+\newcommand{\indepvar}{x}
+
+\newcommand{\normconst}[1]{\kappa\left(#1\right)}
+
+\newcommand{\isone}[1]{{\boldsymbol{1}\left( #1 \right)}}
+\newcommand{\f}[1]{{f\left(#1\right) }}
+\newcommand{\Prcond}[3]{\Pr{#1}{\left.#2 \vphantom{#3}\;\right|\vphantom{#2}#3}}
+\newcommand{\fcond}[2]{{f\left(#1|#2\right) }}
+\newcommand{\Expected}[1]{{\mathbb{E}\left\{#1\right\}}}
+\newcommand{\ExpectedCond}[2]{{\mathbb{E}\left\{#1{\vphantom  {#2}}\right|\left.{\vphantom  {#1}}#2\right\}}}
+\renewcommand{\exp}[1]{\mbox{exp}\left\{#1\right\}}
+
+\newcommand{\Likelihood}[2]{\text{L}\left(#1 \left|{\vphantom  {#1}}#2\right.\right)}
+
+\newcommand{\loglik}[1]{l\left(#1\right)}
+\newcommand{\logit}[1]{\mbox{logit}\left(#1\right)}
+\newcommand{\logitinv}[1]{\mbox{Logit}^{-1}\left(#1\right)}
+
+<!-- Mathematical Annotation ------------------------------- -->
+
+\newcommand{\pgraph}{\mathbf{x}}
+\newcommand{\snamed}[2]{\s{#1}_{\mbox{#2}}}
+
+<!-- Math operators -->
+
+\newcommand{\tp}[1]{{#1}^{\mathbf{t}}}
+
+<!-- Vector of binary outcomes -->
+
+\newcommand{\y}[1]{y_{{#1}}}
+\newcommand{\Yvec}[1]{\mathbf{Y_{#1}}}
+\newcommand{\yvec}[1]{\mathbf{\y{#1}}}
+\newcommand{\ycal}[1]{\left\{0, 1\right\}^{#1}}
+\newcommand{\ycaltwo}[1]{\mathcal{Y}}
+
+<!-- Sufficient statistic -->
+
+\newcommand{\sstat}[1]{s\left(#1\right)}
+
+<!-- Change statistic -->
+
+\newcommand{\chng}[1]{\delta\left(\y{#1}:0\to1\right)}
+
+\newcommand{\linevec}[2]{\left(\begin{array}{ccc}#1&#2\end{array}\right)}
+
+\renewcommand{\exp}[1]{\mbox{exp}\left\{#1\right\}}
