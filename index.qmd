@@ -9,7 +9,6 @@ html-math-method: mathjax
 format:
   revealjs:
     slide-number: true
-    scrollable: true
     footer: Vega Yon -- ggv.cl/kuleuven-dec2026 -- george.vegayon@utah.edu
     theme: ["default", "style.scss"]
     title-slide-attributes: 
@@ -94,7 +93,7 @@ Several related yes/no decisions, made by the **same people**, **over time**.
 
 While modeling outcomes jointly, we can ask questions such as:
 
-<table>
+<table style="font-size: 75%;">
 <thead>
 <tr>
 <th>Question</th>
@@ -275,7 +274,17 @@ $$
 \textcolor{red}{\normconst{\cdot}} = \sum_{\yvec{}' \in \ycaltwo{}(\mathbf{h}_{it})}\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{}', \mathbf{h}_{it}, \indepvar_{it}}}}
 $$
 
-::: {.fragment}
+::: {.incremental}
+- $\textcolor{green}{\sstat{\cdot}}$ counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.
+- $\ycaltwo{}(\mathbf{h}_{it})$ is the **support**: at most $2^K$ configurations, so $\textcolor{red}{\normconst{\cdot}}$ is computed **exactly** (no MCMC). It can be constrained (*e.g.*, ever use cannot go back to 0).
+:::
+
+::: {.nav-link}
+[Core idea (appendix) →](#core-idea)
+:::
+
+## The likelihood {#likelihood style="font-size: 85%;"}
+
 Assuming independence between individuals, the likelihood is a product (a pooled ERGM):
 
 $$
@@ -283,16 +292,15 @@ $$
 \overbrace{\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef}}^{\text{Transitions}}\right]\times
 \overbrace{\Pr{}{\yvec{i,1}, \dots, \yvec{i,m};\coef}}^{\text{Baseline prevalence}}
 $$
-:::
 
 ::: {.incremental}
-- $\textcolor{green}{\sstat{\cdot}}$ counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.
-- $\ycaltwo{}(\mathbf{h}_{it})$ is the **support**: at most $2^K$ configurations, so $\textcolor{red}{\normconst{\cdot}}$ is computed **exactly** (no MCMC). It can be constrained (*e.g.*, ever use cannot go back to 0).
-- $m = 0$ gives a cross-sectional model; without motifs involving two or more outcomes, it reduces to $K$ logistic regressions.
+- Each factor is the model from the previous slide, so the likelihood is computed exactly and maximized directly (MLE).
+- $m = 0$ gives a cross-sectional model; $m \geq 1$, a panel model with transitions.
+- Without motifs involving two or more outcomes, the model reduces to $K$ logistic regressions.
 :::
 
 ::: {.nav-link}
-[Core idea →](#core-idea) · [ERGM extensions →](#ergm-extensions)
+[Relation to other ERGM extensions (appendix) →](#ergm-extensions)
 :::
 
 ## The `defm` R package {#defm-package}
@@ -771,7 +779,7 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 
 ## Discussion
 
-::: {.incremental style="font-size: 90%;"}
+::: {.incremental style="font-size: 80%;"}
 *Today*
 
 - We use **bipartite ERGMs** to model multiple health outcomes jointly.
@@ -781,7 +789,7 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 - Support constraints (*e.g.*, ever use cannot go back to 0) turn the panel model into a joint model of first use.
 :::
 
-::: {.fragment .incremental  style="font-size: 90%;"}
+::: {.fragment .incremental  style="font-size: 80%;"}
 *Next steps*
 
 - Investiage the behavior using simulation studies.
@@ -791,7 +799,7 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 
 ---
 
-### Thanks!
+### Thanks! {#thanks}
 
 <!-- Repeating the title and authors centered -->
 <div style="text-align: center;">
@@ -811,11 +819,15 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 [{{< fa brands github >}} \@gvegayon](https://github.com/gvegayon){target="_blank"}
 :::
 
+::: {style="text-align: center; font-size: 45%; color: #666; margin-top: 1.5em;"}
+Supported by the National Library of Medicine of the NIH, award R21LM015164 (PI: Vega Yon). The content is solely the responsibility of the authors and does not necessarily represent the official views of the NIH.
+:::
+
 # Appendix {visibility="uncounted" background-color="#890000"}
 
 ## References {visibility="uncounted"}
 
-::: {#refs}
+::: {#refs .refs-columns}
 :::
 
 ## Not just substance use {#not-just-substance-use style="font-size: 80%;" visibility="uncounted"}
@@ -892,7 +904,7 @@ The model we present lets you specify and test both, alongside the usual covaria
 
 ## ERGM extensions {#ergm-extensions visibility="uncounted"}
 
-::: {.incremental style="font-size: 85%;"}
+::: {.incremental style="font-size: 78%;"}
 - The ERGM framework^[@Holland1981; @Frank1986; @Wasserman1996; @Snijders2006; @Robins2007; and many more] has been used for a variety of applications.
 
 - *Multiple* ERGM extensions and other advances in modeling entities jointly exist. A few to highlight:
@@ -907,7 +919,7 @@ The model we present lets you specify and test both, alongside the usual covaria
 :::
 
 ::: {.nav-link}
-[← Back to the full model](#full-model)
+[← Back to the likelihood](#likelihood)
 :::
 
 ## The core idea {#core-idea visibility="uncounted"}
@@ -1007,7 +1019,7 @@ init_defm(mymodel, FALSE) |>
 - Ever use can't go back to 0, so we constrain the support (more on this later).
 :::
 
-::: {.column width="60%" style="font-size: 70%;"}
+::: {.column width="60%" style="font-size: 60%;"}
 
 ```{r}
 #| label: example-fit

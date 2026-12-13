@@ -35,3 +35,9 @@ The session has three parts: this talk (`index.qmd`), a colleague's presentation
 quarto render index.qmd
 quarto render intro-ego-ergms.qmd
 ```
+
+The egocentric ERGM example in `intro-ego-ergms.qmd` uses synthetic data. `scripts/ego-ergm-example.R` simulates the data, fits the models with `ergm.ego`, and writes the figures (`fig/ego-*.png`) and `data/ego-ergm-example.rds`, which the slides read. Rendering needs only `knitr` and `kableExtra`; re-running the script (about 5 minutes) also needs `ergm.ego`, `netplot`, `igraph`, `intergraph`, and `ggplot2`:
+
+```sh
+Rscript scripts/ego-ergm-example.R
+```

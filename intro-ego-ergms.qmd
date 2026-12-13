@@ -1,7 +1,14 @@
 ---
 title: 'A brief intro to egocentric ERGMs'
 subtitle: 'Seminar, KU Leuven<br>Leuven, Belgium'
-author: '**George G. Vega Yon**'
+author:
+  - '**George G. Vega Yon**'
+  - 'Rosaly Severijns'
+  - 'N (Nina) van den Broek'
+institute: 
+  - University of Utah
+  - KU Leuven
+  - Radboud University
 aspectratio: 169
 bibliography: [references.bib]
 date: December 2026
@@ -9,7 +16,6 @@ html-math-method: mathjax
 format:
   revealjs:
     slide-number: true
-    scrollable: true
     footer: Vega Yon -- ggv.cl/kuleuven-dec2026 -- george.vegayon@utah.edu
     theme: ["default", "style.scss"]
     title-slide-attributes: 
@@ -30,15 +36,16 @@ format:
 
 # ERGMs in a nutshell {background-color="#890000"}
 
-## The parts of an ERGM {#ergm-parts}
+<!-- ## The parts of an ERGM {#ergm-parts} -->
 
-{{< include _macros.qmd >}}
 
-::: {style="text-align: center;"}
+<!-- ::: {style="text-align: center;"}
 ![](fig/parts-of-ergm.svg){width="80%" fig-alt="A diagram showing the parts of an ERGM."}
-:::
+::: -->
 
 ## ERGMs {#ergms}
+
+{{< include _macros.qmd >}}
 
 ::: {style="font-size: 80%;"}
 ERGMs provide a parametric representation of the distribution of a network $\graph \in \GRAPH$:
@@ -62,6 +69,10 @@ $$
 where [$\textcolor{purple}{\delta_{ij} = \s{\Graph_{ij}^{+}} - \s{\Graph_{ij}^{-}}}$]{style="font-size: 80%"} is how much each statistic changes when the tie $i \to j$ is added.
 :::
 :::
+:::
+
+::: {.nav-link}
+[Reading the coefficients (appendix) →](#ergm-coefficients)
 :::
 
 ## Sufficient statistics: counting structures {#ergm-terms}
@@ -130,27 +141,13 @@ This is what Exponential-family Random Graph Models (ERGMs) do: they measure the
 Figures drawn with `tabulergm` [@tabulergm].
 :::
 
-## Reading the coefficients {#ergm-coefficients}
-
-Because the conditional is a logit, each coefficient is a **log-odds ratio**, holding the rest of the network fixed:
-
-::: {.incremental}
-- $\theta_{\text{homophily}} = 1$: a tie between two alike nodes has $e^{1} \approx 2.7$ times the odds of a tie between two unlike ones.
-- $\theta_{\text{mutual}} = 2$: a tie that reciprocates an existing one has $e^{2} \approx 7.4$ times the odds.
-- $\theta_{\text{edges}} = -3$: the baseline. A tie that creates nothing else has probability $\approx 0.05$.
-:::
-
-::: {.takeaway .fragment}
-A logistic regression in which each tie's predictors are the other ties.
-:::
-
 ## Simulating ERGMs {#ergm-simulation style="font-size: 55%;"}
 
 ```{=html}
 <div class="ergm-widget" id="ergm-demo" style="font-size: 150%;"></div>
 <script>ERGMWidget.mount(
   document.getElementById("ergm-demo"), {
-    height: 260,
+    height: 220,
     model: ["edges", "nodematch", "mutual"],
     theta: {edges: -3, nodematch: 0, mutual: 0},
     stepsPerFrame: 20,
@@ -273,20 +270,273 @@ So clustering was left out.
 
 # Egocentric ERGMs {background-color="#890000"}
 
-## Egocentric ERGMs
+```{r}
+#| label: ego-setup
+#| include: false
+# Synthetic data and fits produced by scripts/ego-ergm-example.R; the code
+# shown in the appendix is read from that script.
+ego <- readRDS("data/ego-ergm-example.rds")
+knitr::read_chunk("scripts/ego-ergm-example.R")
 
-<!-- TODO: theory and examples of egocentric ERGMs -->
+term_labels <- c(
+  edges                      = "Edges (baseline)",
+  nodefactor.diet.Vegan      = "Activity: vegan",
+  nodefactor.diet.Vegetarian = "Activity: vegetarian",
+  nodematch.diet.Vegan       = "Homophily: vegan",
+  nodematch.diet.Vegetarian  = "Homophily: vegetarian",
+  nodematch.active           = "Homophily: physically active",
+  gwesp.fixed.0.5            = "Closure (gwesp)"
+)
 
-*To come.*
+stars <- function(p) {
+  ifelse(p < .001, "***", ifelse(p < .01, "**", ifelse(p < .05, "*", "")))
+}
+
+fmt_fit <- function(fit) {
+  data.frame(
+    Term        = term_labels[fit$term],
+    Estimate    = sprintf("%.2f%s", fit$estimate, stars(fit$pvalue)),
+    `(SE)`      = sprintf("(%.2f)", fit$se),
+    `Odds ratio` = ifelse(
+      fit$term == "edges",
+      "",
+      sprintf("%.1f", exp(fit$estimate))
+    ),
+    check.names = FALSE,
+    row.names   = NULL
+  )
+}
+
+est <- function(fit, term) fit$estimate[fit$term == term]
+or  <- function(fit, term) sprintf("%.1f", exp(est(fit, term)))
+```
+
+## What is egocentric network data? {#ego-data style="font-size: 75%;"}
+
+::: {.columns}
+::: {.column width="52%"}
+Instead of the whole network, we **sample people** (egos) and ask about their contacts:
+
+::: {.incremental}
+- **Name generator** → alters: "With whom did you share a meal in the past month?"
+- **Name interpreter** → alter traits: "Is this person vegetarian? Vegan?"
+- *Optional:* **alter--alter ties**: "Do these two people share meals with each other?"
+:::
+
+::: {.fragment}
+Ties *between* ego networks are never observed: we see fragments of a hidden population network [@perryEgocentricNetworkAnalysis2018].
+:::
+:::
+
+::: {.column width="48%"}
+![Sampled egos (large, black border) and what they report. Everything in light grey is unobserved.](fig/ego-concept.png){width="100%"}
+:::
+:::
+
+::: {.takeaway .fragment}
+Cheap, private, and fits in a standard survey (*e.g.*, the General Social Survey).
+:::
+
+## A running example: who do you eat with? {#ego-data-example style="font-size: 55%;"}
+
+**Synthetic data** ([simulation code](#ego-code-population)): `r ego$n_egos` egos sampled from a population of `r format(ego$N, big.mark = ",")`; they report their own and their meal partners' diet and physical activity (`r sprintf("%.1f", ego$mean_deg)` partners per ego), and which partners eat together.
+
+::: {.columns}
+::: {.column width="32%"}
+**Egos**
+
+```{r}
+#| label: ego-table-egos
+#| echo: false
+knitr::kable(ego$egos, row.names = FALSE)
+```
+
+**Alters** (of ego 1)
+
+```{r}
+#| label: ego-table-alters
+#| echo: false
+knitr::kable(ego$alters[ego$alters$.egoID == 1, ], row.names = FALSE)
+```
+
+**Alter--alter ties** (of ego 1)
+
+```{r}
+#| label: ego-table-aaties
+#| echo: false
+knitr::kable(ego$aaties[ego$aaties$.egoID == 1, ], row.names = FALSE)
+```
+:::
+
+::: {.column width="68%"}
+![Eight sampled ego networks, drawn with `netplot` [@netplot]. Egos have a black border; lines between alters are alter--alter ties. Data stored as an `egor` object [@egor].](fig/ego-nets-aa.png){width="100%"}
+:::
+:::
+
+## Same ERGM, different data {#ego-ergm-terms style="font-size: 65%;"}
+
+`ergm.ego` fits an ERGM for the **population network** from a sample of egos: statistics are computed within ego networks, scaled up to the population, and used as if observed (a pseudo-MLE) [@krivitskyInferenceSocialNetwork2017; @ergmego]. The practical question is: **which terms can my data support?**
+
+| Hypothesis about... | Term | Ego traits | Alter traits | Alter--alter ties |
+|:--|:--|:-:|:-:|:-:|
+| Density | `edges` | | | |
+| Popularity / degree | `degree`, `gwdegree` | | | |
+| Activity by group | `nodefactor` | ✓ | | |
+| Homophily, mixing | `nodematch`, `nodemix`, `absdiff` | ✓ | ✓ | |
+| Closure (clustering) | `transitiveties`, `esp`, `gwesp` | | | ✓ |
+
+: {.striped}
+
+::: {.takeaway .fragment}
+Terms that need ties *between* ego networks (*e.g.*, `gwdsp`) are out of reach.
+:::
+
+## Example 1: do plant-based eaters eat together? {#ego-ex1 style="font-size: 70%;"}
+
+**Without alter--alter ties:** only each ego's diet and their meal partners' diets.
+
+::: {.columns}
+::: {.column width="45%"}
+::: {.incremental}
+- **H1, homophily:** vegetarians and vegans share meals with people who eat like them.
+- **H2, differential homophily:** stronger among vegans.
+- **H3, activity:** plant-based eaters have fewer meal partners.
+:::
+:::
+
+::: {.column width="55%" .fragment}
+```r
+fit1 <- ergm.ego(
+  ego_sample ~ edges +
+    nodefactor("diet", levels = -1) +                   # H3
+    nodematch("diet", diff = TRUE, levels = -1),        # H1, H2
+  popsize = 2000
+)
+```
+
+`levels = -1`: omnivores are the reference.
+:::
+:::
+
+::: {.takeaway .fragment}
+Raw proportions mislead: vegans are `r sprintf("%.0f", 100 * ego$diet_pct[["Vegan"]])`% of egos. The ERGM compares against what chance would give.
+:::
+
+## Example 1: results {#ego-ex1-results style="font-size: 65%;"}
+
+::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| label: ego-ex1-table
+#| echo: false
+knitr::kable(fmt_fit(ego$fit1), align = "lrrr")
+```
+
+::: {style="font-size: 70%; color: #666;"}
+\* p < .05, \*\* p < .01, \*\*\* p < .001. Synthetic data.
+:::
+:::
+
+::: {.column width="45%"}
+::: {.incremental}
+- **H1 ✓**: a vegan--vegan tie has `r or(ego$fit1, "nodematch.diet.Vegan")` times the odds of an otherwise similar tie; vegetarian--vegetarian, `r or(ego$fit1, "nodematch.diet.Vegetarian")` times.
+- **H2 ✓**: stronger among vegans.
+- **H3 ✓**: vegans and vegetarians have fewer meal partners (odds ratios below 1).
+:::
+:::
+:::
+
+::: {.takeaway .fragment}
+**Caveat:** people eat in groups. If vegans eat with vegan friends *and* their vegan friends, each group meal adds several vegan--vegan ties. Without alter--alter ties, we cannot separate choosing similar partners from clustering.
+:::
+
+## Example 2: adding "do they eat together?" {#ego-ex2 style="font-size: 70%;"}
+
+**With alter--alter ties** (`r ego$n_aaties` in the sample), plus physical activity.
+
+::: {.columns}
+::: {.column width="45%"}
+::: {.incremental}
+- **H4, closure:** meal partners of my meal partners are my meal partners.
+- **H5, health-behavior homophily:** physically active people eat with active people.
+- **H6, robustness:** diet homophily remains after accounting for closure.
+:::
+:::
+
+::: {.column width="55%" .fragment}
+```r
+fit2 <- ergm.ego(
+  ego_sample ~ edges +
+    nodefactor("diet", levels = -1) +
+    nodematch("diet", diff = TRUE, levels = -1) +
+    nodematch("active") +                               # H5
+    gwesp(0.5, fixed = TRUE),                           # H4
+  popsize = 2000
+)
+```
+
+H6: compare with the same model without `gwesp`.
+:::
+:::
+
+## Example 2: results {#ego-ex2-results style="font-size: 60%;"}
+
+```{r}
+#| label: ego-ex2-table
+#| echo: false
+a <- fmt_fit(ego$fit2a)
+b <- fmt_fit(ego$fit2b)
+tab <- merge(
+  a[, c("Term", "Estimate", "(SE)")],
+  b[, c("Term", "Estimate", "(SE)", "Odds ratio")],
+  by       = "Term",
+  all      = TRUE,
+  sort     = FALSE,
+  suffixes = c(" ", "  ")
+)
+tab <- tab[match(term_labels, tab$Term, nomatch = 0), ]
+tab[is.na(tab)] <- ""
+knitr::kable(
+  tab,
+  col.names = c("Term", "Estimate", "(SE)", "Estimate", "(SE)", "Odds ratio"),
+  align     = "lrrrrr",
+  row.names = FALSE
+) |>
+  kableExtra::add_header_above(
+    c(" " = 1, "Without closure" = 2, "With closure" = 3)
+  )
+```
+
+::: {.incremental}
+- **H4 ✓, H5 ✓**: strong closure (odds ratio `r or(ego$fit2b, "gwesp.fixed.0.5")`) and activity homophily (`r or(ego$fit2b, "nodematch.active")`).
+- **H6, partly**: vegan homophily drops from `r sprintf("%.2f", est(ego$fit2a, "nodematch.diet.Vegan"))` to `r sprintf("%.2f", est(ego$fit2b, "nodematch.diet.Vegan"))`, vegetarian from `r sprintf("%.2f", est(ego$fit2a, "nodematch.diet.Vegetarian"))` to `r sprintf("%.2f", est(ego$fit2b, "nodematch.diet.Vegetarian"))`: still large, but part of it was clustering.
+:::
+
+::: {style="font-size: 70%; color: #666;"}
+\* p < .05, \*\* p < .01, \*\*\* p < .001. Synthetic data, simulated with true homophily `r sprintf("%.1f", ego$truth[["nodematch.diet.Vegan"]])` (vegan) and `r sprintf("%.1f", ego$truth[["nodematch.diet.Vegetarian"]])` (vegetarian).
+:::
+
+## Example 2: does the model fit? {#ego-ex2-gof style="font-size: 70%;"}
+
+![Edgewise shared partners: for each tie, how many partners its two ends have in common. Observed (red) vs simulated from each model (grey band, 95%).](fig/ego-gof-esp.png){width="85%"}
+
+::: {.incremental}
+- Without closure, the model predicts almost no shared partners; in the data, about a third of ties have at least one.
+- With `gwesp`, the whole distribution is reproduced.
+:::
+
+::: {.takeaway .fragment}
+One extra survey question ("do these two share meals?") lets us test closure, and it changes the homophily estimates.
+:::
 
 ---
 
-### Thanks!
+### Thanks! {#thanks}
 
 <!-- Repeating the title and authors centered -->
 <div style="text-align: center;">
   <h2>A brief intro to egocentric ERGMs</h2>
-  <p><strong>George G. Vega Yon</strong></p>
+  <p><strong>George G. Vega Yon</strong>, Rosaly Severijns, and Nina van den Broek</p>
 </div>
 
 ::: {style="text-align: center;"}
@@ -299,9 +549,69 @@ So clustering was left out.
 [{{< fa brands github >}} \@gvegayon](https://github.com/gvegayon){target="_blank"}
 :::
 
+::: {style="text-align: center; font-size: 45%; color: #666; margin-top: 1.5em;"}
+Supported by the National Library of Medicine of the NIH, award R21LM015164 (PI: Vega Yon). The content is solely the responsibility of the authors and does not necessarily represent the official views of the NIH.
+:::
+
 # Appendix {visibility="uncounted" background-color="#890000"}
+
+## Example code: simulating the population {#ego-code-population visibility="uncounted" style="font-size: 70%;"}
+
+All the example data are **simulated**: a population network of meal partners from a known ERGM, then a random sample of egos. Full script: `scripts/ego-ergm-example.R`.
+
+```{r}
+#| label: ego-sim-population
+#| eval: false
+#| echo: true
+```
+
+::: {.nav-link}
+[← Back to the running example](#ego-data-example)
+:::
+
+## Example code: sampling egos and fitting {#ego-code-fit visibility="uncounted" style="font-size: 70%;"}
+
+```{r}
+#| label: ego-sim-sample
+#| eval: false
+#| echo: true
+```
+
+```{r}
+#| label: ego-fit
+#| eval: false
+#| echo: true
+```
+
+## Example code: drawing with `netplot` {#ego-code-plot visibility="uncounted"}
+
+`g` is an `igraph` object holding several ego networks, one per component, with vertex attributes `diet` and `isego`.
+
+```{r}
+#| label: ego-plot
+#| eval: false
+#| echo: true
+```
+
+## Reading the coefficients {#ergm-coefficients visibility="uncounted"}
+
+Because the conditional is a logit, each coefficient is a **log-odds ratio**, holding the rest of the network fixed:
+
+::: {.incremental}
+- $\theta_{\text{homophily}} = 1$: a tie between two alike nodes has $e^{1} \approx 2.7$ times the odds of a tie between two unlike ones.
+- $\theta_{\text{mutual}} = 2$: a tie that reciprocates an existing one has $e^{2} \approx 7.4$ times the odds.
+- $\theta_{\text{edges}} = -3$: the baseline. A tie that creates nothing else has probability $\approx 0.05$.
+:::
+
+::: {.takeaway .fragment}
+A logistic regression in which each tie's predictors are the other ties.
+:::
+
+::: {.nav-link}
+[← Back to ERGMs](#ergms)
+:::
 
 ## References {visibility="uncounted"}
 
-::: {#refs}
+::: {#refs .refs-columns}
 :::
