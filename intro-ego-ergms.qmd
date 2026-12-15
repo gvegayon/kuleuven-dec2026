@@ -4,7 +4,7 @@ subtitle: 'Seminar, KU Leuven<br>Leuven, Belgium'
 author:
   - '**George G. Vega Yon**'
   - 'Rosaly Severijns'
-  - 'N (Nina) van den Broek'
+  - 'N van den Broek'
 institute: 
   - University of Utah
   - KU Leuven
@@ -152,6 +152,7 @@ Figures drawn with `tabulergm` [@tabulergm].
     theta: {edges: -3, nodematch: 0, mutual: 0},
     stepsPerFrame: 20,
     n: 60,
+    groupColors: ["#00707a", "#E69F00"],
     controls: {n: false, meanDegree: false}
     }
 );</script>
@@ -165,31 +166,8 @@ $$
 
 Simulation uses the conditional probability of a tie ([ERGMs slide](#ergms)): a sequence of logit draws, one tie at a time.
 
-## Fitting is the hard part {#ergm-fitting style="font-size: 85%;"}
-
-::: {.columns}
-::: {.column width="55%"}
-The normalizing constant adds over **every possible network**:
-
-$$
-\normconst{\coef} = \sum_{\graph' \in \GRAPH} \exp{\t{\coef}\s{\graph'}}
-$$
-
-::: {.incremental}
-- A directed network with $n$ nodes has $2^{n(n-1)}$ possible configurations. With $n = 10$, that is $2^{90} \approx 10^{27}$.
-- So the likelihood is **approximated by simulation** (Markov chain Monte Carlo maximum likelihood, MCMC-MLE).
-:::
-:::
-
-::: {.column width="45%" .fragment}
-```{=html}
-{{< include fig/diag-mcmle-loop.svg >}}
-```
-:::
-:::
-
-::: {.takeaway .fragment}
-The DEFMs from the first part avoid this step: each individual's support is small enough to enumerate, so the likelihood is computed exactly.
+::: {.nav-link}
+[Fitting is the hard part (appendix) →](#ergm-fitting)
 :::
 
 # ERGMs in practice {background-color="#890000"}
@@ -395,16 +373,13 @@ Terms that need ties *between* ego networks (*e.g.*, `gwdsp`) are out of reach.
 
 **Without alter--alter ties:** only each ego's diet and their meal partners' diets.
 
-::: {.columns}
-::: {.column width="45%"}
 ::: {.incremental}
 - **H1, homophily:** vegetarians and vegans share meals with people who eat like them.
 - **H2, differential homophily:** stronger among vegans.
 - **H3, activity:** plant-based eaters have fewer meal partners.
 :::
-:::
 
-::: {.column width="55%" .fragment}
+::: {.fragment style="font-size: 130%;"}
 ```r
 fit1 <- ergm.ego(
   ego_sample ~ edges +
@@ -415,7 +390,6 @@ fit1 <- ergm.ego(
 ```
 
 `levels = -1`: omnivores are the reference.
-:::
 :::
 
 ::: {.takeaway .fragment}
@@ -454,16 +428,13 @@ knitr::kable(fmt_fit(ego$fit1), align = "lrrr")
 
 **With alter--alter ties** (`r ego$n_aaties` in the sample), plus physical activity.
 
-::: {.columns}
-::: {.column width="45%"}
 ::: {.incremental}
 - **H4, closure:** meal partners of my meal partners are my meal partners.
 - **H5, health-behavior homophily:** physically active people eat with active people.
 - **H6, robustness:** diet homophily remains after accounting for closure.
 :::
-:::
 
-::: {.column width="55%" .fragment}
+::: {.fragment style="font-size: 130%;"}
 ```r
 fit2 <- ergm.ego(
   ego_sample ~ edges +
@@ -476,7 +447,6 @@ fit2 <- ergm.ego(
 ```
 
 H6: compare with the same model without `gwesp`.
-:::
 :::
 
 ## Example 2: results {#ego-ex2-results style="font-size: 60%;"}
@@ -609,6 +579,37 @@ A logistic regression in which each tie's predictors are the other ties.
 
 ::: {.nav-link}
 [← Back to ERGMs](#ergms)
+:::
+
+## Fitting is the hard part {#ergm-fitting visibility="uncounted" style="font-size: 85%;"}
+
+::: {.columns}
+::: {.column width="55%"}
+The normalizing constant adds over **every possible network**:
+
+$$
+\normconst{\coef} = \sum_{\graph' \in \GRAPH} \exp{\t{\coef}\s{\graph'}}
+$$
+
+::: {.incremental}
+- A directed network with $n$ nodes has $2^{n(n-1)}$ possible configurations. With $n = 10$, that is $2^{90} \approx 10^{27}$.
+- So the likelihood is **approximated by simulation** (Markov chain Monte Carlo maximum likelihood, MCMC-MLE).
+:::
+:::
+
+::: {.column width="45%" .fragment}
+```{=html}
+{{< include fig/diag-mcmle-loop.svg >}}
+```
+:::
+:::
+
+::: {.takeaway .fragment}
+The DEFMs from the first part avoid this step: each individual's support is small enough to enumerate, so the likelihood is computed exactly.
+:::
+
+::: {.nav-link}
+[← Back to Simulating ERGMs](#ergm-simulation)
 :::
 
 ## References {visibility="uncounted"}

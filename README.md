@@ -6,9 +6,9 @@ Coauthors on this work: Thomas W. Valente, Jacob Kean, and Mary Jo Pugh
 
 Seminar, KU Leuven, Leuven, Belgium (December 2026)
 
-Slides: <https://ggv.cl/kuleuven-dec2026>
+Slides: <https://ggvy.cl/slides/kuleuven-dec2026>
 
-Third part of the session, *A brief intro to egocentric ERGMs* ([`intro-ego-ergms.qmd`](intro-ego-ergms.qmd)): <https://ggv.cl/kuleuven-dec2026/intro-ego-ergms.html>
+Third part of the session, *A brief intro to egocentric ERGMs* ([`intro-ego-ergms.qmd`](intro-ego-ergms.qmd)): <https://ggvy.cl/slides/kuleuven-dec2026-ergm>
 
 ## Abstract
 

@@ -2833,6 +2833,7 @@ N (Nina) van den Broek
     theta: {edges: -3, nodematch: 0, mutual: 0},
     stepsPerFrame: 20,
     n: 60,
+    groupColors: ["#00707a", "#E69F00"],
     controls: {n: false, meanDegree: false}
     }
 );</script>
@@ -2841,60 +2842,8 @@ N (Nina) van den Broek
 {\mathbb{P}_{\mathcal{G}}\left(\mathbf{G}= \mathbf{g}; \boldsymbol{\theta}\right) } = \frac{\mbox{exp}\left\{\theta_{\text{edges}}\,s_{\text{edges}}(\mathbf{g}) + \theta_{\text{homophily}}\,s_{\text{homophily}}(\mathbf{g}) + \theta_{\text{mutual}}\,s_{\text{mutual}}(\mathbf{g})\right\}}{\kappa\left(\boldsymbol{\theta}\right)}
 \]</span></p>
 <p>Simulation uses the conditional probability of a tie (<a href="#/ergms">ERGMs slide</a>): a sequence of logit draws, one tie at a time.</p>
-</section>
-<section id="ergm-fitting" class="slide level2" style="font-size: 85%;">
-<h2>Fitting is the hard part</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p>The normalizing constant adds over <strong>every possible network</strong>:</p>
-<p><span class="math display">\[
-\kappa\left(\boldsymbol{\theta}\right) = \sum_{\mathbf{g}&#39; \in \mathcal{G}} \mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}s\left(\mathbf{g}&#39;\right)\right\}
-\]</span></p>
-<ul>
-<li class="fragment">A directed network with <span class="math inline">\(n\)</span> nodes has <span class="math inline">\(2^{n(n-1)}\)</span> possible configurations. With <span class="math inline">\(n = 10\)</span>, that is <span class="math inline">\(2^{90} \approx 10^{27}\)</span>.</li>
-<li class="fragment">So the likelihood is <strong>approximated by simulation</strong> (Markov chain Monte Carlo maximum likelihood, MCMC-MLE).</li>
-</ul>
-</div><div class="column fragment" style="width:45%;">
-<!-- Appendix "Fitting is the hard part": the MCMC-MLE loop as a cycle. The
-     simulation step carries the rust outline because it is where degenerate
-     models break the loop (the slide's takeaway) and the one step the
-     conditional model changes (the move sampler). -->
-<svg class="diagram loop" viewbox="0 0 460 350" role="img" aria-label="MCMC-MLE loop: start from the MPLE guess, then repeat simulate networks, approximate the ratio of normalizing constants, and take a Newton-Raphson step.">
-  <defs>
-    <marker id="loop-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
-    </marker>
-  </defs>
-  <!-- Start -->
-  <rect class="box box-start" x="130" y="4" width="200" height="50" rx="25" />
-  <text x="230" y="35" text-anchor="middle">Guess θ (MPLE)</text>
-  <line class="step" x1="230" y1="56" x2="230" y2="94" marker-end="url(#loop-arrow)"></line>
-
-  <!-- The loop -->
-  <rect class="box box-hot" x="120" y="98" width="220" height="58" rx="10" />
-  <text x="230" y="124" text-anchor="middle">Simulate networks</text>
-  <text x="230" y="146" text-anchor="middle" class="small muted">from the model at θ</text>
-
-  <rect class="box" x="250" y="226" width="205" height="58" rx="10" />
-  <text x="352" y="252" text-anchor="middle">Approximate</text>
-  <text x="352" y="274" text-anchor="middle" class="small muted">η(θ)/η(θ₀) by the <tspan text-decoration="line-through">LLM</tspan> LLN</text>
-
-  <rect class="box" x="5" y="226" width="205" height="58" rx="10" />
-  <text x="107" y="252" text-anchor="middle">Update θ</text>
-  <text x="107" y="274" text-anchor="middle" class="small muted">Newton–Raphson step</text>
-
-  <path class="step" d="M300,158 Q345,185 350,222" marker-end="url(#loop-arrow)" />
-  <line class="step" x1="248" y1="255" x2="214" y2="255" marker-end="url(#loop-arrow)"></line>
-  <path class="step" d="M105,224 Q112,185 158,160" marker-end="url(#loop-arrow)" />
-  <text x="230" y="210" text-anchor="middle" class="small muted">repeat</text>
-
-  <text x="230" y="320" text-anchor="middle" class="small rust">The outlined step breaks when the simulated</text>
-  <text x="230" y="342" text-anchor="middle" class="small rust">networks look nothing like the data</text>
-</svg>
-
-</div></div>
-<div class="takeaway fragment">
-<p>The DEFMs from the first part avoid this step: each individual’s support is small enough to enumerate, so the likelihood is computed exactly.</p>
+<div class="nav-link">
+<p><a href="#/ergm-fitting">Fitting is the hard part (appendix) →</a></p>
 </div>
 </section></section>
 <section>
@@ -3185,14 +3134,12 @@ N (Nina) van den Broek
 <section id="ego-ex1" class="slide level2" style="font-size: 70%;">
 <h2>Example 1: do plant-based eaters eat together?</h2>
 <p><strong>Without alter–alter ties:</strong> only each ego’s diet and their meal partners’ diets.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <ul>
 <li class="fragment"><strong>H1, homophily:</strong> vegetarians and vegans share meals with people who eat like them.</li>
 <li class="fragment"><strong>H2, differential homophily:</strong> stronger among vegans.</li>
 <li class="fragment"><strong>H3, activity:</strong> plant-based eaters have fewer meal partners.</li>
 </ul>
-</div><div class="column fragment" style="width:55%;">
+<div class="fragment" style="font-size: 130%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a>fit1 <span class="ot">&lt;-</span> <span class="fu">ergm.ego</span>(</span>
 <span id="cb1-2"><a href aria-label="2"></a>  ego_sample <span class="sc">~</span> edges <span class="sc">+</span></span>
 <span id="cb1-3"><a href aria-label="3"></a>    <span class="fu">nodefactor</span>(<span class="st">&quot;diet&quot;</span>, <span class="at">levels =</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span>                   <span class="co"># H3</span></span>
@@ -3200,7 +3147,7 @@ N (Nina) van den Broek
 <span id="cb1-5"><a href aria-label="5"></a>  <span class="at">popsize =</span> <span class="dv">2000</span></span>
 <span id="cb1-6"><a href aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>levels = -1</code>: omnivores are the reference.</p>
-</div></div>
+</div>
 <div class="takeaway fragment">
 <p>Raw proportions mislead: vegans are 8% of egos. The ERGM compares against what chance would give.</p>
 </div>
@@ -3272,14 +3219,12 @@ N (Nina) van den Broek
 <section id="ego-ex2" class="slide level2" style="font-size: 70%;">
 <h2>Example 2: adding “do they eat together?”</h2>
 <p><strong>With alter–alter ties</strong> (248 in the sample), plus physical activity.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <ul>
 <li class="fragment"><strong>H4, closure:</strong> meal partners of my meal partners are my meal partners.</li>
 <li class="fragment"><strong>H5, health-behavior homophily:</strong> physically active people eat with active people.</li>
 <li class="fragment"><strong>H6, robustness:</strong> diet homophily remains after accounting for closure.</li>
 </ul>
-</div><div class="column fragment" style="width:55%;">
+<div class="fragment" style="font-size: 130%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href aria-label="1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">ergm.ego</span>(</span>
 <span id="cb2-2"><a href aria-label="2"></a>  ego_sample <span class="sc">~</span> edges <span class="sc">+</span></span>
 <span id="cb2-3"><a href aria-label="3"></a>    <span class="fu">nodefactor</span>(<span class="st">&quot;diet&quot;</span>, <span class="at">levels =</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span></span>
@@ -3289,7 +3234,7 @@ N (Nina) van den Broek
 <span id="cb2-7"><a href aria-label="7"></a>  <span class="at">popsize =</span> <span class="dv">2000</span></span>
 <span id="cb2-8"><a href aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>H6: compare with the same model without <code>gwesp</code>.</p>
-</div></div>
+</div>
 </section>
 <section id="ego-ex2-results" class="slide level2" style="font-size: 60%;">
 <h2>Example 2: results</h2>
@@ -3537,6 +3482,64 @@ A brief intro to egocentric ERGMs
 </div>
 <div class="nav-link">
 <p><a href="#/ergms">← Back to ERGMs</a></p>
+</div>
+</section>
+<section id="ergm-fitting" class="slide level2" data-visibility="uncounted" style="font-size: 85%;">
+<h2>Fitting is the hard part</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>The normalizing constant adds over <strong>every possible network</strong>:</p>
+<p><span class="math display">\[
+\kappa\left(\boldsymbol{\theta}\right) = \sum_{\mathbf{g}&#39; \in \mathcal{G}} \mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}s\left(\mathbf{g}&#39;\right)\right\}
+\]</span></p>
+<ul>
+<li class="fragment">A directed network with <span class="math inline">\(n\)</span> nodes has <span class="math inline">\(2^{n(n-1)}\)</span> possible configurations. With <span class="math inline">\(n = 10\)</span>, that is <span class="math inline">\(2^{90} \approx 10^{27}\)</span>.</li>
+<li class="fragment">So the likelihood is <strong>approximated by simulation</strong> (Markov chain Monte Carlo maximum likelihood, MCMC-MLE).</li>
+</ul>
+</div><div class="column fragment" style="width:45%;">
+<!-- Appendix "Fitting is the hard part": the MCMC-MLE loop as a cycle. The
+     simulation step carries the rust outline because it is where degenerate
+     models break the loop (the slide's takeaway) and the one step the
+     conditional model changes (the move sampler). -->
+<svg class="diagram loop" viewbox="0 0 460 350" role="img" aria-label="MCMC-MLE loop: start from the MPLE guess, then repeat simulate networks, approximate the ratio of normalizing constants, and take a Newton-Raphson step.">
+  <defs>
+    <marker id="loop-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
+    </marker>
+  </defs>
+  <!-- Start -->
+  <rect class="box box-start" x="130" y="4" width="200" height="50" rx="25" />
+  <text x="230" y="35" text-anchor="middle">Guess θ (MPLE)</text>
+  <line class="step" x1="230" y1="56" x2="230" y2="94" marker-end="url(#loop-arrow)"></line>
+
+  <!-- The loop -->
+  <rect class="box box-hot" x="120" y="98" width="220" height="58" rx="10" />
+  <text x="230" y="124" text-anchor="middle">Simulate networks</text>
+  <text x="230" y="146" text-anchor="middle" class="small muted">from the model at θ</text>
+
+  <rect class="box" x="250" y="226" width="205" height="58" rx="10" />
+  <text x="352" y="252" text-anchor="middle">Approximate</text>
+  <text x="352" y="274" text-anchor="middle" class="small muted">η(θ)/η(θ₀) by the <tspan text-decoration="line-through">LLM</tspan> LLN</text>
+
+  <rect class="box" x="5" y="226" width="205" height="58" rx="10" />
+  <text x="107" y="252" text-anchor="middle">Update θ</text>
+  <text x="107" y="274" text-anchor="middle" class="small muted">Newton–Raphson step</text>
+
+  <path class="step" d="M300,158 Q345,185 350,222" marker-end="url(#loop-arrow)" />
+  <line class="step" x1="248" y1="255" x2="214" y2="255" marker-end="url(#loop-arrow)"></line>
+  <path class="step" d="M105,224 Q112,185 158,160" marker-end="url(#loop-arrow)" />
+  <text x="230" y="210" text-anchor="middle" class="small muted">repeat</text>
+
+  <text x="230" y="320" text-anchor="middle" class="small rust">The outlined step breaks when the simulated</text>
+  <text x="230" y="342" text-anchor="middle" class="small rust">networks look nothing like the data</text>
+</svg>
+
+</div></div>
+<div class="takeaway fragment">
+<p>The DEFMs from the first part avoid this step: each individual’s support is small enough to enumerate, so the likelihood is computed exactly.</p>
+</div>
+<div class="nav-link">
+<p><a href="#/ergm-simulation">← Back to Simulating ERGMs</a></p>
 </div>
 </section>
 <section id="references" class="slide level2 smaller scrollable" data-visibility="uncounted">
