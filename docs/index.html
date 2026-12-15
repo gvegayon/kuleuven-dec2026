@@ -2612,7 +2612,7 @@ What about reversing?
 <section id="data-structure" class="slide level2">
 <h2>Data structure</h2>
 <p>For each individual <span class="math inline">\(i\)</span>, with <span class="math inline">\(T\)</span> time points and <span class="math inline">\(K\)</span> outcomes, we have a data structure that looks like this:</p>
-<div class="quarto-layout-panel" data-layout-ncol="2" style="font-size: 90%;">
+<div class="quarto-layout-panel" style="font-size: 90%;" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="column fragment quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <p><strong>(A) Data structure</strong> <span class="math inline">\(T\)</span> time points and <span class="math inline">\(K\)</span> outcomes</p>
@@ -2783,39 +2783,8 @@ What about reversing?
 <div class="takeaway fragment" style="font-size: 75%;">
 <p>Same logic as ERGMs (more in the last part of the session): each coefficient measures the <strong>excess or deficit of a motif</strong>, given the rest of the model.</p>
 </div>
-</section>
-<section id="full-model" class="slide level2" style="font-size: 85%;">
-<h2>The full model</h2>
-<p>Individual <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>: outcomes <span class="math inline">\(\mathbf{y_{{it}}} \in \left\{0, 1\right\}^{K}\)</span>, covariates <span class="math inline">\(x_{it}\)</span>, and the previous <span class="math inline">\(m\)</span> waves <span class="math inline">\(\mathbf{h}_{it} = \left(\mathbf{y_{{i,t-m}}}, \dots, \mathbf{y_{{i,t-1}}}\right)\)</span>:</p>
-<p><span class="math display">\[
-{\mathbb{P}_{}\left(\left.\mathbf{Y_{it}} = \mathbf{y_{{it}}} \vphantom{\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}}\;\right|\vphantom{\mathbf{Y_{it}} = \mathbf{y_{{it}}}}\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}\right) } =
-\frac{\mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}\textcolor{green}{s\left(\mathbf{y_{{it}}}, \mathbf{h}_{it}, x_{it}\right)}\right\}}{\textcolor{red}{\kappa\left(\boldsymbol{\theta}, \mathbf{h}_{it}, x_{it}\right)}},
-\qquad
-\textcolor{red}{\kappa\left(\cdot\right)} = \sum_{\mathbf{y_{{}}}&#39; \in \mathcal{Y}(\mathbf{h}_{it})}\mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}\textcolor{green}{s\left(\mathbf{y_{{}}}&#39;, \mathbf{h}_{it}, x_{it}\right)}\right\}
-\]</span></p>
-<ul>
-<li class="fragment"><span class="math inline">\(\textcolor{green}{s\left(\cdot\right)}\)</span> counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.</li>
-<li class="fragment"><span class="math inline">\(\mathcal{Y}(\mathbf{h}_{it})\)</span> is the <strong>support</strong>: at most <span class="math inline">\(2^K\)</span> configurations, so <span class="math inline">\(\textcolor{red}{\kappa\left(\cdot\right)}\)</span> is computed <strong>exactly</strong> (no MCMC). It can be constrained (<em>e.g.</em>, ever use cannot go back to 0).</li>
-</ul>
 <div class="nav-link">
-<p><a href="#/core-idea">Core idea (appendix) →</a></p>
-</div>
-</section>
-<section id="likelihood" class="slide level2" style="font-size: 85%;">
-<h2>The likelihood</h2>
-<p>Assuming independence between individuals, the likelihood is a product (a pooled ERGM):</p>
-<p><span class="math display">\[
-\text{L}\left(\boldsymbol{\theta} \left|{\vphantom  {\boldsymbol{\theta}}}\mathbf{y_{{}}}\right.\right) = \prod_{i}\left[\prod_{t &gt; m}
-\overbrace{{\mathbb{P}_{}\left(\left.\mathbf{Y_{it}} = \mathbf{y_{{it}}} \vphantom{\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}}\;\right|\vphantom{\mathbf{Y_{it}} = \mathbf{y_{{it}}}}\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}\right) }}^{\text{Transitions}}\right]\times
-\overbrace{{\mathbb{P}_{}\left(\mathbf{y_{{i,1}}}, \dots, \mathbf{y_{{i,m}}};\boldsymbol{\theta}\right) }}^{\text{Baseline prevalence}}
-\]</span></p>
-<ul>
-<li class="fragment">Each factor is the model from the previous slide, so the likelihood is computed exactly and maximized directly (MLE).</li>
-<li class="fragment"><span class="math inline">\(m = 0\)</span> gives a cross-sectional model; <span class="math inline">\(m \geq 1\)</span>, a panel model with transitions.</li>
-<li class="fragment">Without motifs involving two or more outcomes, the model reduces to <span class="math inline">\(K\)</span> logistic regressions.</li>
-</ul>
-<div class="nav-link">
-<p><a href="#/ergm-extensions">Relation to other ERGM extensions (appendix) →</a></p>
+<p><a href="#/full-model">The full model and its likelihood (appendix) →</a></p>
 </div>
 </section>
 <section id="defm-package" class="slide level2">
@@ -3042,208 +3011,6 @@ What about reversing?
 <h1>Substance use among adolescents</h1>
 
 </section>
-<section id="outcomes-are-not-independent" class="slide level2" style="font-size: 80%;">
-<h2>Outcomes are not independent</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div style="font-size: 75%;">
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Used</th>
-<th style="text-align: right;">Observed</th>
-<th style="text-align: right;">Expected</th>
-<th style="text-align: right;">Ratio</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: right;">1023</td>
-<td style="text-align: right;">842</td>
-<td style="text-align: right;">1.22</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol</td>
-<td style="text-align: right;">393</td>
-<td style="text-align: right;">512</td>
-<td style="text-align: right;">0.77</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Tobacco</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">88</td>
-<td style="text-align: right;">0.23</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Marijuana</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">133</td>
-<td style="text-align: right;">0.17</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Alcohol + Tobacco</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">53</td>
-<td style="text-align: right;">1.09</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol + Marijuana</td>
-<td style="text-align: right;">129</td>
-<td style="text-align: right;">81</td>
-<td style="text-align: right;">1.60</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Tobacco + Marijuana</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">0.80</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">74</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">8.80</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li class="fragment"><em>Expected</em> is the count we would see if the three outcomes were independent (same prevalence).</li>
-<li class="fragment">Using only one substance is <em>less</em> common than expected, while using none or all three is <em>more</em> common.</li>
-<li class="fragment">Using all three substances is about nine times more common than independence predicts.</li>
-<li class="fragment">A joint model captures this through <strong>co-occurrence motifs</strong>, <em>e.g.</em>, <span class="math inline">\(\{\text{Alcohol}, \text{Tobacco}\}\)</span>.</li>
-</ul>
-</div></div>
-<div class="nav-link">
-<p><a href="#/sns-data-summary">The SNS data at a glance (appendix) →</a></p>
-</div>
-</section>
-<section id="motif-census-first-use-transitions" class="slide level2" style="font-size: 80%;">
-<h2>Motif census: first-use transitions</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div style="font-size: 70%;">
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Wave t - 1</th>
-<th style="text-align: left;">Wave t</th>
-<th style="text-align: right;">Count</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Alcohol</td>
-<td style="text-align: right;">92</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol</td>
-<td style="text-align: left;">Alcohol + Marijuana</td>
-<td style="text-align: right;">25</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Alcohol + Marijuana</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">17</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol + Tobacco</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Alcohol</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Alcohol + Marijuana</td>
-<td style="text-align: right;">13</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Alcohol</td>
-<td style="text-align: left;">Alcohol + Tobacco</td>
-<td style="text-align: right;">12</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Marijuana</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Tobacco</td>
-<td style="text-align: right;">9</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Alcohol + Tobacco</td>
-<td style="text-align: right;">8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Marijuana</td>
-<td style="text-align: left;">Alcohol + Marijuana</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Tobacco + Marijuana</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Tobacco</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Tobacco + Marijuana</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Tobacco</td>
-<td style="text-align: left;">Alcohol + Tobacco</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Marijuana</td>
-<td style="text-align: left;">Tobacco + Marijuana</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Marijuana</td>
-<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li class="fragment"><code>motif_census()</code> counts each observed (wave <span class="math inline">\(t-1\)</span>, wave <span class="math inline">\(t\)</span>) pattern; here, only the ones where something changed.</li>
-<li class="fragment"><strong>Alcohol is the entry point</strong>: starting tobacco or marijuana without alcohol is rare.</li>
-<li class="fragment">Marijuana before tobacco is as common as tobacco before marijuana: we need <strong>both</strong> transitions.</li>
-<li class="fragment">Starting all three in the same wave also happens.</li>
-</ul>
-</div></div>
-</section>
 <section id="model-fitting" class="slide level2" style="font-size: 80%;">
 <h2>Model fitting</h2>
 <p>A combination of functions and special syntax</p>
@@ -3300,7 +3067,7 @@ What about reversing?
 </div>
 </div></div>
 <div class="nav-link">
-<p>Appendix: <a href="#/reading-motifs">reading the motifs →</a> · <a href="#/ever-use">ever use: no going back →</a></p>
+<p>Appendix: <a href="#/outcomes-are-not-independent">outcomes are not independent →</a> · <a href="#/motif-census">first-use transitions →</a> · <a href="#/reading-motifs">reading the motifs →</a> · <a href="#/ever-use">ever use: no going back →</a></p>
 </div>
 </section>
 <section id="results-cross-sectional-model" class="slide level2">
@@ -3920,6 +3687,40 @@ Does giving in one way replace giving in another?
 <p><a href="#/types-of-questions">← Back to the types of questions</a></p>
 </div>
 </section>
+<section id="full-model" class="slide level2" style="font-size: 85%;" data-visibility="uncounted">
+<h2>The full model</h2>
+<p>Individual <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>: outcomes <span class="math inline">\(\mathbf{y_{{it}}} \in \left\{0, 1\right\}^{K}\)</span>, covariates <span class="math inline">\(x_{it}\)</span>, and the previous <span class="math inline">\(m\)</span> waves <span class="math inline">\(\mathbf{h}_{it} = \left(\mathbf{y_{{i,t-m}}}, \dots, \mathbf{y_{{i,t-1}}}\right)\)</span>:</p>
+<p><span class="math display">\[
+{\mathbb{P}_{}\left(\left.\mathbf{Y_{it}} = \mathbf{y_{{it}}} \vphantom{\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}}\;\right|\vphantom{\mathbf{Y_{it}} = \mathbf{y_{{it}}}}\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}\right) } =
+\frac{\mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}\textcolor{green}{s\left(\mathbf{y_{{it}}}, \mathbf{h}_{it}, x_{it}\right)}\right\}}{\textcolor{red}{\kappa\left(\boldsymbol{\theta}, \mathbf{h}_{it}, x_{it}\right)}},
+\qquad
+\textcolor{red}{\kappa\left(\cdot\right)} = \sum_{\mathbf{y_{{}}}&#39; \in \mathcal{Y}(\mathbf{h}_{it})}\mbox{exp}\left\{{\boldsymbol{\theta}}^\mathbf{t}\textcolor{green}{s\left(\mathbf{y_{{}}}&#39;, \mathbf{h}_{it}, x_{it}\right)}\right\}
+\]</span></p>
+<ul>
+<li class="fragment"><span class="math inline">\(\textcolor{green}{s\left(\cdot\right)}\)</span> counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.</li>
+<li class="fragment"><span class="math inline">\(\mathcal{Y}(\mathbf{h}_{it})\)</span> is the <strong>support</strong>: at most <span class="math inline">\(2^K\)</span> configurations, so <span class="math inline">\(\textcolor{red}{\kappa\left(\cdot\right)}\)</span> is computed <strong>exactly</strong> (no MCMC). It can be constrained (<em>e.g.</em>, ever use cannot go back to 0).</li>
+</ul>
+<div class="nav-link">
+<p><a href="#/core-idea">Core idea →</a> · <a href="#/likelihood">The likelihood →</a> · <a href="#/defm-motifs">← Back to counting motifs</a></p>
+</div>
+</section>
+<section id="likelihood" class="slide level2" style="font-size: 85%;" data-visibility="uncounted">
+<h2>The likelihood</h2>
+<p>Assuming independence between individuals, the likelihood is a product (a pooled ERGM):</p>
+<p><span class="math display">\[
+\text{L}\left(\boldsymbol{\theta} \left|{\vphantom  {\boldsymbol{\theta}}}\mathbf{y_{{}}}\right.\right) = \prod_{i}\left[\prod_{t &gt; m}
+\overbrace{{\mathbb{P}_{}\left(\left.\mathbf{Y_{it}} = \mathbf{y_{{it}}} \vphantom{\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}}\;\right|\vphantom{\mathbf{Y_{it}} = \mathbf{y_{{it}}}}\mathbf{h}_{it}, x_{it}; \boldsymbol{\theta}\right) }}^{\text{Transitions}}\right]\times
+\overbrace{{\mathbb{P}_{}\left(\mathbf{y_{{i,1}}}, \dots, \mathbf{y_{{i,m}}};\boldsymbol{\theta}\right) }}^{\text{Baseline prevalence}}
+\]</span></p>
+<ul>
+<li class="fragment">Each factor is the model from the previous slide, so the likelihood is computed exactly and maximized directly (MLE).</li>
+<li class="fragment"><span class="math inline">\(m = 0\)</span> gives a cross-sectional model; <span class="math inline">\(m \geq 1\)</span>, a panel model with transitions.</li>
+<li class="fragment">Without motifs involving two or more outcomes, the model reduces to <span class="math inline">\(K\)</span> logistic regressions.</li>
+</ul>
+<div class="nav-link">
+<p><a href="#/ergm-extensions">Relation to other ERGM extensions →</a> · <a href="#/defm-motifs">← Back to counting motifs</a></p>
+</div>
+</section>
 <section id="ergm-extensions" class="slide level2" data-visibility="uncounted">
 <h2>ERGM extensions</h2>
 <div style="font-size: 78%;">
@@ -4243,6 +4044,211 @@ N = 1161; AIC = 1978.390; BIC = 2013.790; Log-likelihood = -982.195<br>*** p &lt
 </div></div>
 <div class="nav-link">
 <p><a href="#/defm-package">← Back to the <code>defm</code> package</a></p>
+</div>
+</section>
+<section id="outcomes-are-not-independent" class="slide level2" style="font-size: 80%;" data-visibility="uncounted">
+<h2>Outcomes are not independent</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="font-size: 75%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Used</th>
+<th style="text-align: right;">Observed</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: right;">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: right;">1023</td>
+<td style="text-align: right;">842</td>
+<td style="text-align: right;">1.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: right;">393</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">1.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tobacco + Marijuana</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment"><em>Expected</em> is the count we would see if the three outcomes were independent (same prevalence).</li>
+<li class="fragment">Using only one substance is <em>less</em> common than expected, while using none or all three is <em>more</em> common.</li>
+<li class="fragment">Using all three substances is about nine times more common than independence predicts.</li>
+<li class="fragment">A joint model captures this through <strong>co-occurrence motifs</strong>, <em>e.g.</em>, <span class="math inline">\(\{\text{Alcohol}, \text{Tobacco}\}\)</span>.</li>
+</ul>
+</div></div>
+<div class="nav-link">
+<p><a href="#/motif-census">First-use transitions →</a> · <a href="#/sns-data-summary">The SNS data at a glance →</a> · <a href="#/model-fitting">← Back to model fitting</a></p>
+</div>
+</section>
+<section id="motif-census" class="slide level2" style="font-size: 80%;" data-visibility="uncounted">
+<h2>Motif census: first-use transitions</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="font-size: 70%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Wave t - 1</th>
+<th style="text-align: left;">Wave t</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: left;">Alcohol + Marijuana</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tobacco + Marijuana</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Tobacco + Marijuana</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tobacco</td>
+<td style="text-align: left;">Alcohol + Tobacco</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: left;">Tobacco + Marijuana</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marijuana</td>
+<td style="text-align: left;">Alcohol + Tobacco + Marijuana</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li class="fragment"><code>motif_census()</code> counts each observed (wave <span class="math inline">\(t-1\)</span>, wave <span class="math inline">\(t\)</span>) pattern; here, only the ones where something changed.</li>
+<li class="fragment"><strong>Alcohol is the entry point</strong>: starting tobacco or marijuana without alcohol is rare.</li>
+<li class="fragment">Marijuana before tobacco is as common as tobacco before marijuana: we need <strong>both</strong> transitions.</li>
+<li class="fragment">Starting all three in the same wave also happens.</li>
+</ul>
+</div></div>
+<div class="nav-link">
+<p><a href="#/model-fitting">← Back to model fitting</a></p>
 </div>
 </section>
 <section id="sns-data-summary" class="slide level2" style="font-size: 80%;" data-visibility="uncounted">

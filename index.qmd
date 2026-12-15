@@ -263,44 +263,8 @@ In a DEFM, each individual is a small **bipartite network** (individual → beha
 Same logic as ERGMs (more in the last part of the session): each coefficient measures the **excess or deficit of a motif**, given the rest of the model.
 :::
 
-## The full model {#full-model style="font-size: 85%;"}
-
-Individual $i$ at time $t$: outcomes $\yvec{it} \in \ycal{K}$, covariates $\indepvar_{it}$, and the previous $m$ waves $\mathbf{h}_{it} = \left(\yvec{i,t-m}, \dots, \yvec{i,t-1}\right)$:
-
-$$
-\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef} =
-\frac{\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{it}, \mathbf{h}_{it}, \indepvar_{it}}}}}{\textcolor{red}{\normconst{\coef, \mathbf{h}_{it}, \indepvar_{it}}}},
-\qquad
-\textcolor{red}{\normconst{\cdot}} = \sum_{\yvec{}' \in \ycaltwo{}(\mathbf{h}_{it})}\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{}', \mathbf{h}_{it}, \indepvar_{it}}}}
-$$
-
-::: {.incremental}
-- $\textcolor{green}{\sstat{\cdot}}$ counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.
-- $\ycaltwo{}(\mathbf{h}_{it})$ is the **support**: at most $2^K$ configurations, so $\textcolor{red}{\normconst{\cdot}}$ is computed **exactly** (no MCMC). It can be constrained (*e.g.*, ever use cannot go back to 0).
-:::
-
 ::: {.nav-link}
-[Core idea (appendix) →](#core-idea)
-:::
-
-## The likelihood {#likelihood style="font-size: 85%;"}
-
-Assuming independence between individuals, the likelihood is a product (a pooled ERGM):
-
-$$
-\Likelihood{\coef}{\yvec{}} = \prod_{i}\left[\prod_{t > m}
-\overbrace{\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef}}^{\text{Transitions}}\right]\times
-\overbrace{\Pr{}{\yvec{i,1}, \dots, \yvec{i,m};\coef}}^{\text{Baseline prevalence}}
-$$
-
-::: {.incremental}
-- Each factor is the model from the previous slide, so the likelihood is computed exactly and maximized directly (MLE).
-- $m = 0$ gives a cross-sectional model; $m \geq 1$, a panel model with transitions.
-- Without motifs involving two or more outcomes, the model reduces to $K$ logistic regressions.
-:::
-
-::: {.nav-link}
-[Relation to other ERGM extensions (appendix) →](#ergm-extensions)
+[The full model and its likelihood (appendix) →](#full-model)
 :::
 
 ## The `defm` R package {#defm-package}
@@ -527,112 +491,6 @@ labs <- c(
 )
 ```
 
-## Outcomes are not independent {#outcomes-are-not-independent style="font-size: 80%;"}
-
-::: {.columns}
-::: {.column width="50%"}
-::: {style="font-size: 75%;"}
-```{r}
-#| label: sns-patterns
-#| echo: false
-# Observed joint patterns vs what we would expect if the three
-# outcomes were independent of each other
-p   <- colMeans(Y)
-pat <- as.matrix(expand.grid(0:1, 0:1, 0:1))
-pat <- pat[order(rowSums(pat)), ]
-
-key <- apply(Y, 1, paste, collapse = "")
-obs <- vapply(
-  seq_len(nrow(pat)),
-  \(i) sum(key == paste(pat[i, ], collapse = "")),
-  numeric(1)
-)
-expected <- nrow(Y) * apply(pat, 1, \(r) prod(ifelse(r == 1, p, 1 - p)))
-
-used <- apply(pat, 1, \(r) {
-  if (!any(r == 1)) return("None")
-  paste(labs[colnames(Y)][r == 1], collapse = " + ")
-})
-
-knitr::kable(
-  data.frame(
-    Used     = used,
-    Observed = obs,
-    Expected = round(expected),
-    Ratio    = sprintf("%.2f", obs / expected)
-  ),
-  align = "lrrr"
-)
-```
-:::
-:::
-
-::: {.column width="50%" .incremental}
-- *Expected* is the count we would see if the three outcomes were independent (same prevalence).
-- Using only one substance is *less* common than expected, while using none or all three is *more* common.
-- Using all three substances is about nine times more common than independence predicts.
-- A joint model captures this through **co-occurrence motifs**, *e.g.*, $\{\text{Alcohol}, \text{Tobacco}\}$.
-:::
-:::
-
-::: {.nav-link}
-[The SNS data at a glance (appendix) →](#sns-data-summary)
-:::
-
-## Motif census: first-use transitions {style="font-size: 80%;"}
-
-::: {.columns}
-::: {.column width="50%"}
-::: {style="font-size: 70%;"}
-```{r}
-#| label: sns-census
-#| echo: false
-model_mc <- with(
-  valentesnsList,
-  new_defm(id = id, Y = Y, X = X, order = 1)
-)
-td_logit_intercept(model_mc)
-rule_not_one_to_zero(model_mc, 0:2)
-init_defm(model_mc)
-
-mc <- motif_census(model_mc, 0:2)
-
-# Columns: count, outcomes at t - 1, outcomes at t
-k      <- ncol(Y)
-before <- mc[, 2:(k + 1), drop = FALSE]
-after  <- mc[, (k + 2):(2 * k + 1), drop = FALSE]
-
-used <- function(r) {
-  if (!any(r == 1)) return("None")
-  paste(labs[colnames(Y)][r == 1], collapse = " + ")
-}
-
-changed <- rowSums(before != after) > 0
-ord     <- order(mc[, 1], decreasing = TRUE)
-ord     <- ord[changed[ord]]
-
-knitr::kable(
-  data.frame(
-    "Wave t - 1" = apply(before[ord, , drop = FALSE], 1, used),
-    "Wave t"     = apply(after[ord, , drop = FALSE], 1, used),
-    Count        = mc[ord, 1],
-    check.names  = FALSE
-  ),
-  row.names = FALSE,
-  align     = "llr"
-)
-```
-:::
-:::
-
-::: {.column width="50%" .incremental}
-- `motif_census()` counts each observed (wave $t-1$, wave $t$) pattern; here, only the ones where something changed.
-- **Alcohol is the entry point**: starting tobacco or marijuana without alcohol is rare.
-- Marijuana before tobacco is as common as tobacco before marijuana: we need **both** transitions.
-- Starting all three in the same wave also happens.
-:::
-:::
-
 ## Model fitting {#model-fitting style="font-size: 80%;"}
 
 A combination of functions and special syntax
@@ -704,7 +562,7 @@ fit_p <- model_p |>
 :::
 
 ::: {.nav-link}
-Appendix: [reading the motifs →](#reading-motifs) · [ever use: no going back →](#ever-use)
+Appendix: [outcomes are not independent →](#outcomes-are-not-independent) · [first-use transitions →](#motif-census) · [reading the motifs →](#reading-motifs) · [ever use: no going back →](#ever-use)
 :::
 
 ## Results: Cross-sectional model
@@ -902,6 +760,46 @@ The model we present lets you specify and test both, alongside the usual covaria
 [← Back to the types of questions](#types-of-questions)
 :::
 
+## The full model {#full-model style="font-size: 85%;" visibility="uncounted"}
+
+Individual $i$ at time $t$: outcomes $\yvec{it} \in \ycal{K}$, covariates $\indepvar_{it}$, and the previous $m$ waves $\mathbf{h}_{it} = \left(\yvec{i,t-m}, \dots, \yvec{i,t-1}\right)$:
+
+$$
+\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef} =
+\frac{\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{it}, \mathbf{h}_{it}, \indepvar_{it}}}}}{\textcolor{red}{\normconst{\coef, \mathbf{h}_{it}, \indepvar_{it}}}},
+\qquad
+\textcolor{red}{\normconst{\cdot}} = \sum_{\yvec{}' \in \ycaltwo{}(\mathbf{h}_{it})}\exp{\t{\coef}\textcolor{green}{\sstat{\yvec{}', \mathbf{h}_{it}, \indepvar_{it}}}}
+$$
+
+::: {.incremental}
+- $\textcolor{green}{\sstat{\cdot}}$ counts the motifs: prevalence, covariate interactions, co-occurrence, and transitions.
+- $\ycaltwo{}(\mathbf{h}_{it})$ is the **support**: at most $2^K$ configurations, so $\textcolor{red}{\normconst{\cdot}}$ is computed **exactly** (no MCMC). It can be constrained (*e.g.*, ever use cannot go back to 0).
+:::
+
+::: {.nav-link}
+[Core idea →](#core-idea) · [The likelihood →](#likelihood) · [← Back to counting motifs](#defm-motifs)
+:::
+
+## The likelihood {#likelihood style="font-size: 85%;" visibility="uncounted"}
+
+Assuming independence between individuals, the likelihood is a product (a pooled ERGM):
+
+$$
+\Likelihood{\coef}{\yvec{}} = \prod_{i}\left[\prod_{t > m}
+\overbrace{\Prcond{}{\Yvec{it} = \yvec{it}}{\mathbf{h}_{it}, \indepvar_{it}; \coef}}^{\text{Transitions}}\right]\times
+\overbrace{\Pr{}{\yvec{i,1}, \dots, \yvec{i,m};\coef}}^{\text{Baseline prevalence}}
+$$
+
+::: {.incremental}
+- Each factor is the model from the previous slide, so the likelihood is computed exactly and maximized directly (MLE).
+- $m = 0$ gives a cross-sectional model; $m \geq 1$, a panel model with transitions.
+- Without motifs involving two or more outcomes, the model reduces to $K$ logistic regressions.
+:::
+
+::: {.nav-link}
+[Relation to other ERGM extensions →](#ergm-extensions) · [← Back to counting motifs](#defm-motifs)
+:::
+
 ## ERGM extensions {#ergm-extensions visibility="uncounted"}
 
 ::: {.incremental style="font-size: 78%;"}
@@ -1034,6 +932,116 @@ mymodel |>
 
 ::: {.nav-link}
 [← Back to the `defm` package](#defm-package)
+:::
+
+## Outcomes are not independent {#outcomes-are-not-independent style="font-size: 80%;" visibility="uncounted"}
+
+::: {.columns}
+::: {.column width="50%"}
+::: {style="font-size: 75%;"}
+```{r}
+#| label: sns-patterns
+#| echo: false
+# Observed joint patterns vs what we would expect if the three
+# outcomes were independent of each other
+p   <- colMeans(Y)
+pat <- as.matrix(expand.grid(0:1, 0:1, 0:1))
+pat <- pat[order(rowSums(pat)), ]
+
+key <- apply(Y, 1, paste, collapse = "")
+obs <- vapply(
+  seq_len(nrow(pat)),
+  \(i) sum(key == paste(pat[i, ], collapse = "")),
+  numeric(1)
+)
+expected <- nrow(Y) * apply(pat, 1, \(r) prod(ifelse(r == 1, p, 1 - p)))
+
+used <- apply(pat, 1, \(r) {
+  if (!any(r == 1)) return("None")
+  paste(labs[colnames(Y)][r == 1], collapse = " + ")
+})
+
+knitr::kable(
+  data.frame(
+    Used     = used,
+    Observed = obs,
+    Expected = round(expected),
+    Ratio    = sprintf("%.2f", obs / expected)
+  ),
+  align = "lrrr"
+)
+```
+:::
+:::
+
+::: {.column width="50%" .incremental}
+- *Expected* is the count we would see if the three outcomes were independent (same prevalence).
+- Using only one substance is *less* common than expected, while using none or all three is *more* common.
+- Using all three substances is about nine times more common than independence predicts.
+- A joint model captures this through **co-occurrence motifs**, *e.g.*, $\{\text{Alcohol}, \text{Tobacco}\}$.
+:::
+:::
+
+::: {.nav-link}
+[First-use transitions →](#motif-census) · [The SNS data at a glance →](#sns-data-summary) · [← Back to model fitting](#model-fitting)
+:::
+
+## Motif census: first-use transitions {#motif-census style="font-size: 80%;" visibility="uncounted"}
+
+::: {.columns}
+::: {.column width="50%"}
+::: {style="font-size: 70%;"}
+```{r}
+#| label: sns-census
+#| echo: false
+model_mc <- with(
+  valentesnsList,
+  new_defm(id = id, Y = Y, X = X, order = 1)
+)
+td_logit_intercept(model_mc)
+rule_not_one_to_zero(model_mc, 0:2)
+init_defm(model_mc)
+
+mc <- motif_census(model_mc, 0:2)
+
+# Columns: count, outcomes at t - 1, outcomes at t
+k      <- ncol(Y)
+before <- mc[, 2:(k + 1), drop = FALSE]
+after  <- mc[, (k + 2):(2 * k + 1), drop = FALSE]
+
+used <- function(r) {
+  if (!any(r == 1)) return("None")
+  paste(labs[colnames(Y)][r == 1], collapse = " + ")
+}
+
+changed <- rowSums(before != after) > 0
+ord     <- order(mc[, 1], decreasing = TRUE)
+ord     <- ord[changed[ord]]
+
+knitr::kable(
+  data.frame(
+    "Wave t - 1" = apply(before[ord, , drop = FALSE], 1, used),
+    "Wave t"     = apply(after[ord, , drop = FALSE], 1, used),
+    Count        = mc[ord, 1],
+    check.names  = FALSE
+  ),
+  row.names = FALSE,
+  align     = "llr"
+)
+```
+:::
+:::
+
+::: {.column width="50%" .incremental}
+- `motif_census()` counts each observed (wave $t-1$, wave $t$) pattern; here, only the ones where something changed.
+- **Alcohol is the entry point**: starting tobacco or marijuana without alcohol is rare.
+- Marijuana before tobacco is as common as tobacco before marijuana: we need **both** transitions.
+- Starting all three in the same wave also happens.
+:::
+:::
+
+::: {.nav-link}
+[← Back to model fitting](#model-fitting)
 :::
 
 ## The SNS data at a glance {#sns-data-summary style="font-size: 80%;" visibility="uncounted"}
