@@ -16,7 +16,7 @@ html-math-method: mathjax
 format:
   revealjs:
     slide-number: true
-    footer: Vega Yon -- ggv.cl/kuleuven-dec2026 -- george.vegayon@utah.edu
+    footer: Vega Yon -- ggv.cl/kuleuven-dec2026-ergms -- george.vegayon@utah.edu
     theme: ["default", "style.scss"]
     title-slide-attributes: 
       data-background-image: 'https://brand.utah.edu/wp-content/uploads/sites/69/2024/12/2024_ZoomBKG-9.jpg'
