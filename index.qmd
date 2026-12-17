@@ -1,10 +1,11 @@
 ---
 title: 'One Thing Leads to Another'
-subtitle: '<text style="font-size: 120%;">Modeling Co-occurring and Sequential Behaviors with Exponential-Family Models</text><br><br>Seminar, KU Leuven<br>Leuven, Belgium'
+subtitle: '<text style="font-size: 120%;">Modeling Co-occurring and Sequential Behaviors with Exponential-Family Models</text><br><br>Seminar, KU Leuven<br>Leuven, Belgium<br><a class="part-link" href="intro-ego-ergms.html">Also in this session: A brief intro to egocentric ERGMs →</a>'
 author: '**George G. Vega Yon**'
 aspectratio: 169
 bibliography: [references.bib]
-date: December 2026
+date: 2026-12-15
+date-format: long
 html-math-method: mathjax
 format:
   revealjs:
@@ -675,6 +676,10 @@ summary_table(fit_p, labels = labs, se = "side", digits = 2)
 [{{< fa brands bluesky >}} \@gvegayon.bsky.social](https://bsky.app/profile/gvegayon.bsky.social){target="_blank"}
 
 [{{< fa brands github >}} \@gvegayon](https://github.com/gvegayon){target="_blank"}
+:::
+
+::: {style="text-align: center;"}
+[Next in this session: A brief intro to egocentric ERGMs →](intro-ego-ergms.html){.part-link}
 :::
 
 ::: {style="text-align: center; font-size: 45%; color: #666; margin-top: 1.5em;"}

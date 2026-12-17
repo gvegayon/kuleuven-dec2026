@@ -11,7 +11,8 @@ institute:
   - Radboud University
 aspectratio: 169
 bibliography: [references.bib]
-date: December 2026
+date: 2026-12-15
+date-format: long
 html-math-method: mathjax
 format:
   revealjs:

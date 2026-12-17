@@ -13,6 +13,22 @@ $presentation-font-size-root: 30px;
 .reveal .terms-row .column { text-align: center; }
 .reveal .terms-row h3 { font-size: 0.95em; min-height: 2.4em; }
 
+// Subtle pill linking to the other part of the session (title and thanks
+// slides).
+.reveal a.part-link {
+  display: inline-block;
+  margin-top: .8em;
+  padding: .25em .9em;
+  font-size: 20px;
+  color: #890000;
+  border: 1px solid mix(#890000, #fff, 35%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .6);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.reveal a.part-link:hover { background: #890000; color: #fff; }
+
 // Small navigation links to and from the appendix.
 .reveal .nav-link, .reveal .nav-link a { font-size: 18px; }
 

@@ -4,7 +4,7 @@
 
 Coauthors on this work: Thomas W. Valente, Jacob Kean, and Mary Jo Pugh
 
-Seminar, KU Leuven, Leuven, Belgium (December 2026)
+Seminar, KU Leuven, Leuven, Belgium (December 15, 2026)
 
 Slides: <https://ggvy.cl/slides/kuleuven-dec2026>
 
